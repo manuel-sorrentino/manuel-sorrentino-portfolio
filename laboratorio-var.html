@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Value at Risk storico con un esempio interattivo | Manuel Sorrentino</title>
+  <meta name="description" content="Esempio didattico di Value at Risk (VaR) storico di Manuel Sorrentino, con venti perdite simulate e calcolo ai livelli 90%, 95% e 99%.">
+  <link rel="canonical" href="https://manuelsorrentino84-crypto.github.io/manuel-sorrentino-portfolio/laboratorio-var.html">
+  <link rel="stylesheet" href="./style.css">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Value at Risk storico con un esempio interattivo | Manuel Sorrentino">
+  <meta property="og:description" content="Esempio didattico di Value at Risk (VaR) storico di Manuel Sorrentino, con venti perdite simulate e calcolo ai livelli 90%, 95% e 99%.">
+  <meta property="og:url" content="https://manuelsorrentino84-crypto.github.io/manuel-sorrentino-portfolio/laboratorio-var.html">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Value at Risk storico con un esempio interattivo","author":{"@type":"Person","name":"Manuel Sorrentino","url":"https://manuelsorrentino84-crypto.github.io/manuel-sorrentino-portfolio/profilo.html"},"mainEntityOfPage":"https://manuelsorrentino84-crypto.github.io/manuel-sorrentino-portfolio/laboratorio-var.html","datePublished":"2026-12-08","inLanguage":"it"}</script>
+  <script src="./laboratorio-var.js" defer></script>
+  <style>select { font: inherit; margin-inline-start: .5rem; } output { display: block; min-height: 1.65em; font-weight: 700; } details { margin-block: 1rem; } summary { cursor: pointer; }</style>
+</head>
+<body>
+  <header><div class="bar"><a class="brand" href="./">Manuel Sorrentino</a><nav aria-label="Navigazione principale"><a href="./">Home</a><a href="./profilo.html" lang="it">Profilo</a><a href="./value-at-risk.html" lang="it">Tesi</a><a href="./articoli.html" lang="it">Articoli</a><a href="./profile-en.html" lang="en">English</a></nav></div></header>
+  <main>
+    <h1>Value at Risk storico</h1>
+    <p class="lead">Un esempio interattivo di Manuel Sorrentino per vedere come cambia la soglia di perdita quando aumenta il livello di confidenza.</p>
+    <h2>Venti perdite giornaliere simulate</h2>
+    <p>L’esempio usa dati sintetici, espressi in euro. Le perdite sono valori positivi. Il VaR storico a un giorno è il quantile delle perdite nel campione, calcolato qui con il metodo del rango più vicino.</p>
+    <label for="confidence">Livello di confidenza</label>
+    <select id="confidence">
+      <option value="90">90%</option>
+      <option value="95" selected>95%</option>
+      <option value="99">99%</option>
+    </select>
+    <p><output id="result" for="confidence" aria-live="polite">VaR a un giorno: 2.200 €. Perdita strettamente superiore alla soglia in 1 caso su 20.</output></p>
+    <details><summary>Mostra le perdite ordinate</summary><p id="losses" data-values="0,100,150,200,250,300,350,400,450,500,550,600,700,800,900,1000,1200,1600,2200,4000">0 · 100 · 150 · 200 · 250 · 300 · 350 · 400 · 450 · 500 · 550 · 600 · 700 · 800 · 900 · 1000 · 1200 · 1600 · 2200 · 4000 €</p></details>
+    <h2>Come si calcola</h2>
+    <p>Ordina le perdite dal minimo al massimo. Moltiplica il livello di confidenza per la dimensione del campione e arrotonda all’intero superiore. Al 95%, il rango è il 19º su 20 e la perdita corrispondente è 2.200 €. Al 99%, il rango è il 20º e coincide con la perdita più alta del campione.</p>
+    <h2>Come interpretare il risultato</h2>
+    <p>Il numero di superamenti qui è calcolato sul campione usato per stimare il VaR. Per valutare una previsione occorre confrontare ogni soglia giornaliera con le perdite osservate successivamente. Con 20 osservazioni, la coda estrema è rappresentata da pochissimi dati. Perdite future possono superare anche il valore più alto del campione.</p>
+    <p><a href="./value-at-risk.html">Leggi la tesi sul VaR nei mercati energetici</a> e <a href="https://www.bis.org/committees/bcbs/basel-framework/standard/mar/32/inforce/2023-01-01/published/2020-03-27">consulta la definizione di superamento del Comitato di Basilea</a>.</p>
+  </main>
+  <footer><div class="footer"><span>Manuel Sorrentino · Roma</span><a href="https://www.linkedin.com/in/manuelsorrentino/">LinkedIn</a></div></footer>
+</body>
+</html>
