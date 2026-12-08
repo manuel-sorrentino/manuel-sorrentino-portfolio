@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://manuelsorrentino84-crypto.github.io/manuel-sorrentino-portfolio/sitemap.xml
