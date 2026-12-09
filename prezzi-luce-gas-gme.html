@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prezzi di luce e gas in Italia 2021–2025: SQL e Power BI | Manuel Sorrentino</title>
+  <meta name="description" content="Analisi dei prezzi del mercato elettrico italiano (PUN e zone) e del gas (PSV) dal 2021 al 2025 su dati GME: ETL in Python, database SQL e dashboard Power BI.">
+  <link rel="canonical" href="https://manuel-sorrentino.github.io/manuel-sorrentino-portfolio/prezzi-luce-gas-gme.html">
+  <link rel="stylesheet" href="./style.css">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Prezzi di luce e gas in Italia 2021–2025 | Manuel Sorrentino">
+  <meta property="og:description" content="PUN, zone e PSV su dati GME: ETL in Python, database SQL e dashboard Power BI.">
+  <meta property="og:url" content="https://manuel-sorrentino.github.io/manuel-sorrentino-portfolio/prezzi-luce-gas-gme.html">
+  <meta property="og:image" content="https://manuel-sorrentino.github.io/manuel-sorrentino-portfolio/img/gme-dashboard-overview.jpg">
+  <style>main img{max-width:100%;height:auto;border:1px solid #e6e6e6;border-radius:6px;margin:.5rem 0 1rem}table{border-collapse:collapse;margin:.5rem 0 1rem}th,td{padding:.3rem .7rem;border-bottom:1px solid #e6e6e6;text-align:right}th:first-child,td:first-child{text-align:left}</style>
+</head>
+<body>
+  <header><div class="bar"><a class="brand" href="./">Manuel Sorrentino</a><nav aria-label="Navigazione principale"><a href="./">Home</a><a href="./profilo.html">Profilo</a><a href="./value-at-risk.html">Tesi</a><a href="./macroedge-ai.html">Progetti</a><a href="./articoli.html">Articoli</a><a href="./profile-en.html" lang="en">English</a></nav></div></header>
+  <main>
+    <h1>Prezzi di luce e gas in Italia 2021–2025</h1>
+    <p class="lead">Un progetto completo di analisi dati sui mercati del giorno prima del GME: prezzi orari dell’elettricità (PUN e 7 zone) e prezzo giornaliero del gas (PSV), dalla crisi energetica del 2021–2022 a oggi.</p>
+    <p><a href="https://github.com/manuel-sorrentino/italian-power-gas-prices-sql-powerbi">Codice, query e modello su GitHub</a></p>
+
+    <h2>Cosa ho costruito</h2>
+    <ul>
+      <li><strong>ETL in Python:</strong> lettura dei file storici ufficiali GME (MGP e MGP-GAS) e caricamento in un database SQLite a stella: 350.000 prezzi orari, 5 tabelle.</li>
+      <li><strong>10 query SQL:</strong> medie annuali e mensili, differenze tra zone, profilo orario, volatilità, tecnologia marginale, confronto tra periodi. Uso CTE, funzioni finestra, LAG e NTILE.</li>
+      <li><strong>Dashboard Power BI a tre pagine:</strong> modello dati con tabella date, 14 misure DAX (PUN, picco/fuori picco, spark spread, differenza zonale, indice di forma oraria) e grafici interattivi.</li>
+    </ul>
+    <img src="./img/gme-dashboard-overview.jpg" alt="Pagina Overview della dashboard Power BI: indicatori principali, PUN mensile contro costo del gas e quota di ore con il gas marginale" loading="lazy">
+
+    <h2>Risultati principali</h2>
+    <table>
+      <thead><tr><th>Anno</th><th>PUN €/MWh</th><th>Gas PSV €/MWh</th><th>Spark spread lordo</th></tr></thead>
+      <tbody>
+        <tr><td>2021</td><td>125,5</td><td>46,3</td><td>36,4</td></tr>
+        <tr><td>2022</td><td>304,0</td><td>123,8</td><td>65,9</td></tr>
+        <tr><td>2023</td><td>127,2</td><td>42,1</td><td>46,3</td></tr>
+        <tr><td>2024</td><td>108,5</td><td>36,4</td><td>38,6</td></tr>
+        <tr><td>2025</td><td>115,9</td><td>38,6</td><td>41,7</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><strong>L’elettricità segue il gas.</strong> La correlazione tra PUN e PSV mensili è 0,996. Al Nord le centrali a gas fissano il prezzo nel 49–61% delle ore.</li>
+      <li><strong>La crisi in numeri.</strong> Tra agosto 2021 e dicembre 2022 il PUN medio orario è stato di 273 €/MWh, contro 72 €/MWh nei sette mesi precedenti, con 3.819 ore sopra i 300 €/MWh.</li>
+      <li><strong>Il fotovoltaico cambia la giornata.</strong> Alle 14 il prezzo è sceso dal 94% al 77% della media annua tra il 2021 e il 2025, e il premio delle ore di picco è passato dal +19% al +5%.</li>
+    </ul>
+    <img src="./img/gme-dashboard-zone-ore.jpg" alt="Pagina Zone e ore della dashboard: differenze zonali rispetto al PUN, profilo orario per anno e tecnologia marginale al Nord" loading="lazy">
+
+    <h2>Limiti</h2>
+    <p>Lo spark spread è lordo: non include il costo della CO₂ né i costi variabili dell’impianto. Il prezzo del gas è la media del mercato MGP-GAS, usata come approssimazione del PSV giornaliero. I dati sono © GME S.p.A.; nel repository pubblico ci sono solo risultati aggregati.</p>
+    <p>Per la misura del rischio sugli stessi mercati, vedi la mia <a href="./value-at-risk.html">tesi sul Value at Risk</a>.</p>
+  </main>
+  <footer><div class="footer"><span>Manuel Sorrentino · Roma</span><a href="https://it.linkedin.com/in/manuelsorrentino/it">LinkedIn</a> <a href="https://orcid.org/0009-0000-1854-9913">ORCID</a></div></footer>
+</body>
+</html>
