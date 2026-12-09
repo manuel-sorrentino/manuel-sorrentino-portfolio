@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard prezzi luce e gas in Italia 2021–2026 | Manuel Sorrentino</title>
+  <meta name="description" content="Dashboard interattiva dei prezzi mensili dell'elettricità (PUN e zone) e del gas (PSV) in Italia dal 2021 a oggi, su dati GME.">
+  <link rel="canonical" href="https://manuel-sorrentino.github.io/manuel-sorrentino-portfolio/dashboard-prezzi-energia.html">
+  <link rel="stylesheet" href="./style.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dashboard prezzi luce e gas in Italia | Manuel Sorrentino">
+  <meta property="og:description" content="PUN, zone e PSV mese per mese dal 2021, su dati GME.">
+  <meta property="og:url" content="https://manuel-sorrentino.github.io/manuel-sorrentino-portfolio/dashboard-prezzi-energia.html">
+  <meta property="og:image" content="https://manuel-sorrentino.github.io/manuel-sorrentino-portfolio/img/gme-dashboard-overview.jpg">
+  <style>
+    main { max-width: 76rem; }
+    h1 { max-width: 24ch; font-size: clamp(2.2rem, 6vw, 3.6rem); }
+    .controls { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; align-items: center; margin: 1.5rem 0 1rem; }
+    .seg { display: inline-flex; border: 1px solid #a9c5bd; border-radius: .45rem; overflow: hidden; background: #fff; }
+    .seg button { font: inherit; border: 0; background: none; padding: .4rem .8rem; cursor: pointer; color: #172f35; }
+    .seg button + button { border-left: 1px solid #a9c5bd; }
+    .seg button[aria-pressed="true"] { background: #145858; color: #fff; }
+    label.sel { display: inline-flex; gap: .5rem; align-items: center; }
+    select { font: inherit; padding: .3rem .5rem; border: 1px solid #a9c5bd; border-radius: .35rem; background: #fff; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .8rem; margin: 1rem 0 1.5rem; }
+    .kpi { background: #fff; border: 1px solid #d3e3de; border-radius: .45rem; padding: .8rem 1rem; }
+    .kpi span { display: block; color: #4c6563; font-size: .9rem; }
+    .kpi strong { display: block; font-size: 1.6rem; font-weight: 650; }
+    .kpi small { color: #4c6563; }
+    .panel { background: #fff; border: 1px solid #d3e3de; border-radius: .45rem; padding: 1rem 1rem .5rem; margin-bottom: 1.2rem; position: relative; }
+    .panel h2 { margin: 0 0 .2rem; font-size: 1.1rem; }
+    .panel p.sub { margin: 0 0 .6rem; color: #4c6563; font-size: .92rem; }
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); gap: 1.2rem; }
+    svg { display: block; width: 100%; height: auto; overflow: visible; }
+    svg text { font: 12px system-ui, sans-serif; fill: #4c6563; }
+    .tip { position: absolute; pointer-events: none; background: #172f35; color: #fff; font-size: .85rem; padding: .45rem .6rem; border-radius: .35rem; white-space: nowrap; opacity: 0; transition: opacity .1s; }
+    .legend { display: flex; gap: 1.2rem; flex-wrap: wrap; font-size: .88rem; color: #304b49; margin: .2rem 0 .4rem; }
+    .legend i { display: inline-block; width: 1.4rem; height: .2rem; vertical-align: middle; margin-right: .4rem; border-radius: 2px; }
+    .note { font-size: .88rem; color: #4c6563; }
+  </style>
+</head>
+<body>
+  <header><div class="bar"><a class="brand" href="./">Manuel Sorrentino</a><nav aria-label="Navigazione principale"><a href="./">Home</a><a href="./profilo.html">Profilo</a><a href="./value-at-risk.html">Tesi</a><a href="./prezzi-luce-gas-gme.html">Progetti</a><a href="./articoli.html">Articoli</a><a href="./profile-en.html" lang="en">English</a></nav></div></header>
+  <main>
+    <h1>Prezzi di luce e gas in Italia, mese per mese</h1>
+    <p class="lead">Dashboard interattiva sui prezzi del mercato del giorno prima: PUN e zone elettriche, gas al PSV. Dati GME da gennaio 2021 a <span id="lastm"></span>, aggiornati ogni mese.</p>
+
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Periodo" id="periods"></div>
+      <label class="sel">Zona da confrontare <select id="zone"></select></label>
+    </div>
+
+    <div class="kpis" id="kpis"></div>
+
+    <section class="panel" id="p1">
+      <h2>Il prezzo dell'elettricità segue il gas</h2>
+      <p class="sub">PUN medio mensile e costo del gas per produrre 1 MWh elettrico in una centrale con rendimento del 52%, €/MWh</p>
+      <div class="legend"><span><i style="background:#145858"></i>PUN</span><span><i style="background:#9aa9a6"></i>Costo del gas (PSV / 0,52)</span><span id="zleg"><i style="background:#c0702f"></i><b id="zname"></b></span></div>
+      <svg id="c1" viewBox="0 0 900 320" role="img" aria-label="PUN e costo del gas, medie mensili"></svg>
+      <div class="tip" id="t1"></div>
+    </section>
+
+    <div class="grid2">
+      <section class="panel">
+        <h2>Differenza delle zone rispetto al PUN</h2>
+        <p class="sub">Prezzo medio della zona meno PUN nel periodo scelto, €/MWh</p>
+        <svg id="c2" viewBox="0 0 440 260" role="img" aria-label="Differenza zonale rispetto al PUN"></svg>
+      </section>
+      <section class="panel">
+        <h2>Il profilo della giornata</h2>
+        <p class="sub">Prezzo medio per ora come multiplo della media dell'anno (1,0 = media). <span id="yrsel"></span></p>
+        <svg id="c3" viewBox="0 0 440 260" role="img" aria-label="Profilo orario del PUN per anno"></svg>
+      </section>
+    </div>
+
+    <p class="note">Fonte: GME, esiti MGP (PUN e prezzi zonali, medie mensili dei prezzi orari) e MGP-GAS (prezzo medio ponderato della negoziazione continua, usato come prezzo giornaliero del PSV). Ore di picco: lunedì–venerdì, 8–20. Il 2026 si ferma all'ultimo mese pubblicato. Elaborazione di Manuel Sorrentino; metodo e codice nel <a href="./prezzi-luce-gas-gme.html">progetto completo</a> e su <a href="https://github.com/manuel-sorrentino/italian-power-gas-prices-sql-powerbi">GitHub</a>.</p>
+  </main>
+  <footer><div class="footer"><span>Manuel Sorrentino · Roma</span><a href="https://it.linkedin.com/in/manuelsorrentino/it">LinkedIn</a> <a href="https://orcid.org/0009-0000-1854-9913">ORCID</a></div></footer>
+<script>
+const D = {"monthly":[{"m":"2021-01","pun":60.71,"peak":72.42,"off":54.72,"psv":19.88,"NORD":61.47,"CNOR":61.46,"CSUD":59.66,"SUD":58.3,"CALA":56.04,"SICI":60.21,"SARD":57.72},{"m":"2021-02","pun":56.57,"peak":67.44,"off":50.54,"psv":18.22,"NORD":57.53,"CNOR":55.25,"CSUD":54.67,"SUD":54.55,"CALA":54.36,"SICI":57.54,"SARD":54.53},{"m":"2021-03","pun":60.39,"peak":64.57,"off":57.92,"psv":18.26,"NORD":60.13,"CNOR":60.29,"CSUD":60.44,"SUD":59.56,"CALA":59.73,"SICI":63.31,"SARD":60.16},{"m":"2021-04","pun":69.02,"peak":73.18,"off":66.61,"psv":21.44,"NORD":69.06,"CNOR":69.07,"CSUD":68.34,"SUD":66.89,"CALA":67.18,"SICI":74.07,"SARD":67.02},{"m":"2021-05","pun":69.91,"peak":75.27,"off":67.16,"psv":25.43,"NORD":69.5,"CNOR":69.71,"CSUD":70.57,"SUD":70.45,"CALA":70.7,"SICI":71.24,"SARD":67.5},{"m":"2021-06","pun":84.8,"peak":90.8,"off":81.32,"psv":28.08,"NORD":82.43,"CNOR":82.86,"CSUD":86.92,"SUD":86.92,"CALA":88.42,"SICI":97.83,"SARD":86.84},{"m":"2021-07","pun":102.66,"peak":111.31,"off":97.9,"psv":35.34,"NORD":100.41,"CNOR":100.7,"CSUD":104.49,"SUD":104.49,"CALA":104.95,"SICI":115.36,"SARD":104.49},{"m":"2021-08","pun":112.4,"peak":118.44,"off":109.07,"psv":42.31,"NORD":105.78,"CNOR":109.93,"CSUD":118.59,"SUD":118.59,"CALA":120.52,"SICI":133.15,"SARD":111.52},{"m":"2021-09","pun":158.59,"peak":169.95,"off":152.01,"psv":62.21,"NORD":158.65,"CNOR":158.67,"CSUD":158.89,"SUD":157.64,"CALA":157.75,"SICI":160.07,"SARD":153.28},{"m":"2021-10","pun":217.63,"peak":242.93,"off":204.69,"psv":88.23,"NORD":218.56,"CNOR":218.5,"CSUD":216.7,"SUD":212.05,"CALA":207.75,"SICI":216.89,"SARD":215.73},{"m":"2021-11","pun":225.95,"peak":265.03,"off":203.33,"psv":80.31,"NORD":226.41,"CNOR":226.47,"CSUD":224.44,"SUD":222.87,"CALA":222.38,"SICI":228.05,"SARD":224.44},{"m":"2021-12","pun":281.24,"peak":326.13,"off":254.77,"psv":113.34,"NORD":286.85,"CNOR":285.9,"CSUD":274.02,"SUD":264.98,"CALA":264.78,"SICI":264.8,"SARD":274.02},{"m":"2022-01","pun":224.5,"peak":258.48,"off":207.09,"psv":86.91,"NORD":226.88,"CNOR":226.9,"CSUD":221.01,"SUD":219.11,"CALA":217.29,"SICI":216.2,"SARD":221.08},{"m":"2022-02","pun":211.69,"peak":228.11,"off":202.57,"psv":82.84,"NORD":213.11,"CNOR":213.1,"CSUD":210.36,"SUD":207.11,"CALA":206.15,"SICI":205.46,"SARD":210.36},{"m":"2022-03","pun":308.07,"peak":326.79,"off":297.01,"psv":128.32,"NORD":311.53,"CNOR":311.53,"CSUD":304.19,"SUD":296.78,"CALA":295.88,"SICI":295.89,"SARD":304.19},{"m":"2022-04","pun":245.97,"peak":252.49,"off":242.47,"psv":104.15,"NORD":249.85,"CNOR":247.91,"CSUD":239.79,"SUD":238.0,"CALA":237.97,"SICI":238.61,"SARD":239.79},{"m":"2022-05","pun":230.06,"peak":241.82,"off":223.59,"psv":91.6,"NORD":229.16,"CNOR":229.16,"CSUD":227.29,"SUD":226.72,"CALA":226.66,"SICI":252.67,"SARD":227.18},{"m":"2022-06","pun":271.31,"peak":296.67,"off":256.63,"psv":105.15,"NORD":273.23,"CNOR":273.22,"CSUD":268.27,"SUD":266.32,"CALA":266.05,"SICI":266.05,"SARD":267.8},{"m":"2022-07","pun":441.65,"peak":500.59,"off":411.45,"psv":174.69,"NORD":451.4,"CNOR":451.4,"CSUD":425.21,"SUD":420.11,"CALA":420.22,"SICI":420.22,"SARD":424.48},{"m":"2022-08","pun":543.15,"peak":558.62,"off":534.04,"psv":232.66,"NORD":547.6,"CNOR":547.57,"CSUD":541.43,"SUD":540.42,"CALA":539.9,"SICI":539.85,"SARD":478.31},{"m":"2022-09","pun":429.92,"peak":471.2,"off":406.02,"psv":187.18,"NORD":436.05,"CNOR":436.05,"CSUD":422.13,"SUD":419.63,"CALA":419.63,"SICI":420.72,"SARD":381.25},{"m":"2022-10","pun":211.5,"peak":245.58,"off":194.08,"psv":80.8,"NORD":213.03,"CNOR":212.86,"CSUD":211.57,"SUD":211.41,"CALA":210.35,"SICI":199.35,"SARD":201.91},{"m":"2022-11","pun":224.51,"peak":266.49,"off":200.21,"psv":91.06,"NORD":227.57,"CNOR":226.89,"CSUD":224.22,"SUD":214.24,"CALA":211.79,"SICI":208.08,"SARD":213.91},{"m":"2022-12","pun":294.91,"peak":356.52,"off":261.02,"psv":116.17,"NORD":303.88,"CNOR":303.88,"CSUD":281.61,"SUD":279.96,"CALA":268.68,"SICI":267.64,"SARD":264.7},{"m":"2023-01","pun":174.49,"peak":196.16,"off":162.57,"psv":67.64,"NORD":176.94,"CNOR":177.13,"CSUD":172.63,"SUD":167.63,"CALA":163.32,"SICI":163.65,"SARD":168.16},{"m":"2023-02","pun":161.07,"peak":177.35,"off":152.02,"psv":56.52,"NORD":162.12,"CNOR":162.12,"CSUD":159.63,"SUD":158.67,"CALA":157.86,"SICI":158.26,"SARD":159.63},{"m":"2023-03","pun":136.38,"peak":145.21,"off":131.17,"psv":46.29,"NORD":141.01,"CNOR":140.8,"CSUD":128.94,"SUD":126.16,"CALA":126.12,"SICI":126.06,"SARD":118.98},{"m":"2023-04","pun":134.97,"peak":134.66,"off":135.13,"psv":45.03,"NORD":135.55,"CNOR":135.69,"CSUD":134.45,"SUD":132.7,"CALA":132.69,"SICI":132.69,"SARD":134.45},{"m":"2023-05","pun":105.73,"peak":112.52,"off":101.72,"psv":34.5,"NORD":105.53,"CNOR":105.57,"CSUD":105.59,"SUD":105.59,"CALA":102.3,"SICI":108.8,"SARD":104.31},{"m":"2023-06","pun":105.34,"peak":108.94,"off":103.26,"psv":32.68,"NORD":105.35,"CNOR":105.23,"CSUD":105.09,"SUD":104.86,"CALA":105.07,"SICI":106.34,"SARD":105.09},{"m":"2023-07","pun":112.09,"peak":117.72,"off":109.21,"psv":31.79,"NORD":110.61,"CNOR":112.63,"CSUD":113.21,"SUD":113.19,"CALA":113.03,"SICI":116.96,"SARD":113.21},{"m":"2023-08","pun":111.89,"peak":113.49,"off":110.94,"psv":33.59,"NORD":111.17,"CNOR":112.05,"CSUD":112.08,"SUD":111.21,"CALA":115.21,"SICI":116.65,"SARD":108.29},{"m":"2023-09","pun":115.7,"peak":123.41,"off":111.54,"psv":36.66,"NORD":116.15,"CNOR":116.22,"CSUD":115.96,"SUD":114.99,"CALA":114.95,"SICI":116.12,"SARD":104.26},{"m":"2023-10","pun":134.26,"peak":148.84,"off":126.25,"psv":43.14,"NORD":133.46,"CNOR":135.96,"CSUD":135.25,"SUD":134.06,"CALA":134.06,"SICI":135.33,"SARD":135.25},{"m":"2023-11","pun":121.74,"peak":139.79,"off":111.28,"psv":42.43,"NORD":122.01,"CNOR":124.82,"CSUD":121.1,"SUD":118.97,"CALA":118.97,"SICI":119.04,"SARD":119.93},{"m":"2023-12","pun":115.46,"peak":130.58,"off":107.72,"psv":36.1,"NORD":115.76,"CNOR":116.14,"CSUD":115.25,"SUD":114.96,"CALA":114.93,"SICI":115.08,"SARD":109.86},{"m":"2024-01","pun":99.16,"peak":110.3,"off":92.58,"psv":31.02,"NORD":99.34,"CNOR":99.34,"CSUD":99.13,"SUD":98.79,"CALA":98.4,"SICI":98.4,"SARD":97.56},{"m":"2024-02","pun":87.63,"peak":97.4,"off":82.08,"psv":27.66,"NORD":87.91,"CNOR":87.91,"CSUD":87.22,"SUD":86.43,"CALA":86.25,"SICI":87.25,"SARD":86.78},{"m":"2024-03","pun":88.86,"peak":97.25,"off":84.56,"psv":28.88,"NORD":89.44,"CNOR":89.47,"CSUD":89.23,"SUD":87.04,"CALA":86.99,"SICI":87.07,"SARD":81.09},{"m":"2024-04","pun":86.8,"peak":86.95,"off":86.72,"psv":30.82,"NORD":87.28,"CNOR":87.08,"CSUD":86.92,"SUD":86.36,"CALA":86.15,"SICI":86.15,"SARD":76.87},{"m":"2024-05","pun":94.88,"peak":97.34,"off":93.43,"psv":33.08,"NORD":94.16,"CNOR":95.52,"CSUD":95.63,"SUD":93.97,"CALA":93.97,"SICI":100.53,"SARD":91.63},{"m":"2024-06","pun":103.17,"peak":106.79,"off":101.36,"psv":36.28,"NORD":101.39,"CNOR":102.54,"CSUD":105.94,"SUD":105.94,"CALA":105.84,"SICI":106.43,"SARD":104.67},{"m":"2024-07","pun":112.32,"peak":112.78,"off":112.05,"psv":35.19,"NORD":107.61,"CNOR":117.44,"CSUD":118.03,"SUD":118.03,"CALA":118.03,"SICI":118.77,"SARD":111.9},{"m":"2024-08","pun":128.44,"peak":127.41,"off":129.0,"psv":40.49,"NORD":124.47,"CNOR":131.32,"CSUD":131.49,"SUD":131.49,"CALA":131.66,"SICI":138.34,"SARD":131.3},{"m":"2024-09","pun":117.13,"peak":126.61,"off":112.02,"psv":38.77,"NORD":115.78,"CNOR":118.88,"CSUD":118.22,"SUD":117.98,"CALA":119.39,"SICI":123.63,"SARD":111.57},{"m":"2024-10","pun":116.69,"peak":127.17,"off":110.52,"psv":40.85,"NORD":114.41,"CNOR":115.49,"CSUD":118.07,"SUD":118.07,"CALA":119.02,"SICI":134.66,"SARD":113.88},{"m":"2024-11","pun":130.89,"peak":145.04,"off":123.27,"psv":45.2,"NORD":130.67,"CNOR":131.2,"CSUD":130.88,"SUD":130.44,"CALA":131.15,"SICI":132.02,"SARD":130.88},{"m":"2024-12","pun":135.06,"peak":156.01,"off":123.55,"psv":47.59,"NORD":135.34,"CNOR":135.72,"CSUD":135.63,"SUD":133.76,"CALA":131.48,"SICI":131.51,"SARD":134.9},{"m":"2025-01","pun":143.03,"peak":157.96,"off":134.22,"psv":49.75,"NORD":143.32,"CNOR":143.56,"CSUD":143.12,"SUD":142.16,"CALA":141.29,"SICI":141.38,"SARD":139.63},{"m":"2025-02","pun":150.36,"peak":159.54,"off":145.26,"psv":53.13,"NORD":150.56,"CNOR":150.67,"CSUD":150.04,"SUD":150.04,"CALA":148.92,"SICI":151.11,"SARD":146.29},{"m":"2025-03","pun":120.55,"peak":125.39,"off":118.06,"psv":42.82,"NORD":121.24,"CNOR":121.3,"CSUD":119.66,"SUD":118.52,"CALA":118.52,"SICI":118.79,"SARD":117.25},{"m":"2025-04","pun":99.85,"peak":97.26,"off":101.36,"psv":37.74,"NORD":100.27,"CNOR":100.37,"CSUD":99.76,"SUD":99.18,"CALA":99.18,"SICI":99.16,"SARD":92.58},{"m":"2025-05","pun":93.58,"peak":89.86,"off":95.62,"psv":37.79,"NORD":93.79,"CNOR":94.4,"CSUD":93.15,"SUD":93.11,"CALA":93.21,"SICI":93.57,"SARD":88.58},{"m":"2025-06","pun":111.78,"peak":113.86,"off":110.66,"psv":39.41,"NORD":110.3,"CNOR":111.67,"CSUD":114.26,"SUD":113.93,"CALA":113.94,"SICI":114.36,"SARD":113.34},{"m":"2025-07","pun":113.13,"peak":111.8,"off":113.91,"psv":36.82,"NORD":112.64,"CNOR":114.45,"CSUD":114.58,"SUD":112.57,"CALA":112.44,"SICI":114.33,"SARD":106.56},{"m":"2025-08","pun":108.79,"peak":108.11,"off":109.14,"psv":35.75,"NORD":107.38,"CNOR":110.73,"CSUD":110.73,"SUD":110.69,"CALA":110.69,"SICI":111.86,"SARD":101.85},{"m":"2025-09","pun":109.08,"peak":113.16,"off":106.71,"psv":34.79,"NORD":107.49,"CNOR":110.26,"CSUD":110.26,"SUD":110.21,"CALA":111.13,"SICI":116.44,"SARD":107.63},{"m":"2025-10","pun":111.04,"peak":120.41,"off":105.53,"psv":32.93,"NORD":112.12,"CNOR":112.36,"CSUD":112.03,"SUD":104.02,"CALA":105.4,"SICI":105.88,"SARD":105.12},{"m":"2025-11","pun":117.09,"peak":130.68,"off":110.29,"psv":32.54,"NORD":118.25,"CNOR":118.31,"CSUD":115.13,"SUD":113.67,"CALA":113.37,"SICI":113.73,"SARD":114.4},{"m":"2025-12","pun":115.49,"peak":127.74,"off":108.26,"psv":30.65,"NORD":115.5,"CNOR":115.79,"CSUD":115.58,"SUD":114.9,"CALA":114.69,"SICI":115.0,"SARD":115.39},{"m":"2026-01","pun":132.66,"peak":148.33,"off":124.05,"psv":37.71,"NORD":133.8,"CNOR":133.87,"CSUD":132.1,"SUD":127.55,"CALA":127.49,"SICI":127.49,"SARD":132.04},{"m":"2026-02","pun":114.41,"peak":123.4,"off":109.41,"psv":35.1,"NORD":115.89,"CNOR":115.64,"CSUD":113.37,"SUD":109.15,"CALA":108.51,"SICI":107.79,"SARD":112.62},{"m":"2026-03","pun":143.4,"peak":146.45,"off":141.72,"psv":52.51,"NORD":144.15,"CNOR":144.16,"CSUD":143.68,"SUD":138.37,"CALA":138.21,"SICI":146.56,"SARD":131.51},{"m":"2026-04","pun":119.47,"peak":113.75,"off":122.78,"psv":46.41,"NORD":121.06,"CNOR":121.09,"CSUD":117.44,"SUD":114.93,"CALA":114.76,"SICI":114.8,"SARD":117.02},{"m":"2026-05","pun":119.35,"peak":108.2,"off":125.06,"psv":47.14,"NORD":122.53,"CNOR":122.53,"CSUD":114.08,"SUD":111.88,"CALA":111.79,"SICI":111.63,"SARD":110.78},{"m":"2026-06","pun":132.5,"peak":130.39,"off":133.73,"psv":47.17,"NORD":133.66,"CNOR":134.16,"CSUD":131.24,"SUD":130.34,"CALA":129.28,"SICI":129.3,"SARD":125.66},{"m":"2026-07","pun":157.04,"peak":157.5,"off":156.77,"psv":56.41,"NORD":156.22,"CNOR":157.49,"CSUD":157.44,"SUD":156.67,"CALA":156.67,"SICI":162.97,"SARD":154.3},{"m":"2026-08","pun":180.74,"peak":180.55,"off":180.85,"psv":64.4,"NORD":177.76,"CNOR":180.84,"CSUD":180.81,"SUD":180.81,"CALA":181.38,"SICI":200.04,"SARD":179.32},{"m":"2026-09","pun":207.54,"peak":212.24,"off":204.82,"psv":78.83,"NORD":205.78,"CNOR":207.05,"CSUD":205.39,"SUD":204.83,"CALA":201.11,"SICI":237.71,"SARD":201.5},{"m":"2026-10","pun":230.82,"peak":238.68,"off":226.5,"psv":88.12,"NORD":235.58,"CNOR":235.58,"CSUD":230.84,"SUD":212.0,"CALA":211.28,"SICI":215.09,"SARD":199.17},{"m":"2026-11","pun":248.85,"peak":276.73,"off":233.83,"psv":90.25,"NORD":254.66,"CNOR":254.66,"CSUD":244.48,"SUD":224.43,"CALA":226.12,"SICI":231.11,"SARD":222.53}],"shape":{"2021":[0.926,0.875,0.845,0.815,0.819,0.861,0.975,1.075,1.131,1.103,1.048,1.017,0.975,0.944,0.962,0.996,1.045,1.109,1.164,1.207,1.141,1.055,0.985,0.926],"2022":[0.941,0.889,0.861,0.84,0.841,0.877,0.978,1.076,1.119,1.068,0.999,0.97,0.933,0.9,0.922,0.957,1.015,1.086,1.169,1.248,1.203,1.106,1.035,0.968],"2023":[0.946,0.901,0.868,0.849,0.851,0.893,0.997,1.104,1.164,1.086,0.981,0.922,0.858,0.828,0.861,0.916,0.999,1.085,1.188,1.312,1.254,1.14,1.033,0.964],"2024":[0.943,0.898,0.864,0.851,0.852,0.893,1.004,1.118,1.162,1.069,0.966,0.902,0.827,0.807,0.851,0.92,1.017,1.099,1.2,1.321,1.278,1.153,1.038,0.967],"2025":[0.978,0.932,0.909,0.897,0.898,0.938,1.046,1.141,1.142,1.049,0.948,0.867,0.792,0.772,0.823,0.888,0.989,1.091,1.18,1.265,1.246,1.144,1.064,1.001],"2026":[1.019,0.974,0.949,0.939,0.934,0.964,1.069,1.128,1.105,1.021,0.915,0.835,0.759,0.751,0.798,0.864,0.971,1.077,1.174,1.249,1.235,1.165,1.093,1.013]}};
+const M = D.monthly, Z = {NORD:'Nord',CNOR:'Centro-Nord',CSUD:'Centro-Sud',SUD:'Sud',CALA:'Calabria',SICI:'Sicilia',SARD:'Sardegna'};
+const MESI = ['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+const MESIL = ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+const f1 = v => v.toLocaleString('it-IT',{minimumFractionDigits:1,maximumFractionDigits:1});
+const lab = m => MESI[+m.slice(5)-1] + ' ' + m.slice(0,4);
+const last = M[M.length-1].m;
+document.getElementById('lastm').textContent = MESIL[+last.slice(5)-1] + ' ' + last.slice(0,4);
+const PER = [['Tutto','2021','2099'],['Crisi 2021–22','2021','2022'],['2023–24','2023','2024'],['2025–26','2025','2026']];
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a={},txt)=>{const e=document.createElementNS(NS,t); for(const k in a) e.setAttribute(k,a[k]); if(txt!==undefined) e.textContent=txt; return e;};
+let per=0, zone='SARD', year=+last.slice(0,4);
+const pb=document.getElementById('periods');
+PER.forEach((p,i)=>{const b=document.createElement('button'); b.textContent=p[0]; b.onclick=()=>{per=i; draw();}; pb.appendChild(b);});
+const zs=document.getElementById('zone'); Object.entries(Z).forEach(([k,v])=>{const o=document.createElement('option'); o.value=k; o.textContent=v; zs.appendChild(o);}); zs.value=zone; zs.onchange=()=>{zone=zs.value; draw();};
+function rows(){const [,a,b]=PER[per]; return M.filter(r=>r.m.slice(0,4)>=a && r.m.slice(0,4)<=b);}
+function avg(a,k){const v=a.map(r=>r[k]).filter(x=>!isNaN(x)); return v.reduce((s,x)=>s+x,0)/v.length;}
+function kpis(R){
+  const pun=avg(R,'pun'), psv=avg(R,'psv'), spark=pun-psv/0.52, prem=avg(R,'peak')/avg(R,'off')-1;
+  const items=[['PUN medio',f1(pun)+' €/MWh', lab(R[0].m)+' – '+lab(R[R.length-1].m)],['Gas PSV medio',f1(psv)+' €/MWh','mercato MGP-GAS'],['Spark spread lordo',f1(spark)+' €/MWh','PUN − PSV/0,52, senza CO₂'],['Premio ore di picco',(prem>=0?'+':'')+f1(prem*100)+'%','picco su fuori picco']];
+  const k=document.getElementById('kpis'); k.innerHTML=''; items.forEach(([a,b,c])=>{const d=document.createElement('div'); d.className='kpi'; d.innerHTML='<span></span><strong></strong><small></small>'; d.children[0].textContent=a; d.children[1].textContent=b; d.children[2].textContent=c; k.appendChild(d);});
+}
+function chart1(R){
+  const s=document.getElementById('c1'); s.innerHTML=''; const W=900,H=320,L=48,Rm=12,T=10,B=290;
+  const max=Math.max(...R.map(r=>Math.max(r.pun,r[zone],r.psv/0.52)))*1.08; const step=(W-L-Rm)/Math.max(R.length-1,1);
+  const x=i=>L+i*step, y=v=>B-v/max*(B-T);
+  const tk=[0,100,200,300,400,500,600].filter(t=>t<=max);
+  tk.forEach(t=>{s.appendChild(el('line',{x1:L,x2:W-Rm,y1:y(t),y2:y(t),stroke:'#e4ece9'})); s.appendChild(el('text',{x:L-8,y:y(t)+4,'text-anchor':'end'},t));});
+  R.forEach((r,i)=>{ if(r.m.endsWith('-01')) s.appendChild(el('text',{x:x(i),y:B+18,'text-anchor':'middle'},r.m.slice(0,4))); });
+  const line=(k,c,w,fn)=>s.appendChild(el('polyline',{points:R.map((r,i)=>x(i)+','+y(fn?fn(r):r[k])).join(' '),fill:'none',stroke:c,'stroke-width':w,'stroke-linejoin':'round'}));
+  line('psv','#9aa9a6',2,r=>r.psv/0.52); line(zone,'#c0702f',1.6); line('pun','#145858',2.6);
+  document.getElementById('zname').textContent=Z[zone];
+  const hv=el('line',{x1:0,x2:0,y1:T,y2:B,stroke:'#172f35','stroke-opacity':0,'stroke-dasharray':'3 3'}); s.appendChild(hv);
+  const tip=document.getElementById('t1');
+  const ov=el('rect',{x:L,y:T,width:W-L-Rm,height:B-T,fill:'transparent'}); s.appendChild(ov);
+  ov.addEventListener('mousemove',e=>{const pt=s.createSVGPoint(); pt.x=e.clientX; pt.y=e.clientY; const p=pt.matrixTransform(s.getScreenCTM().inverse()); const i=Math.max(0,Math.min(R.length-1,Math.round((p.x-L)/step))); const r=R[i];
+    hv.setAttribute('x1',x(i)); hv.setAttribute('x2',x(i)); hv.setAttribute('stroke-opacity',.5);
+    tip.innerHTML='<b></b><br>PUN: '+f1(r.pun)+' €/MWh<br>'+Z[zone]+': '+f1(r[zone])+'<br>Gas PSV: '+f1(r.psv)+' (costo '+f1(r.psv/0.52)+')'; tip.firstChild.textContent=lab(r.m);
+    const box=s.getBoundingClientRect(), pan=s.parentNode.getBoundingClientRect(); const px=box.left-pan.left+x(i)/W*box.width; tip.style.left=Math.min(px+12, pan.width-200)+'px'; tip.style.top=(box.top-pan.top+20)+'px'; tip.style.opacity=1;});
+  ov.addEventListener('mouseleave',()=>{tip.style.opacity=0; hv.setAttribute('stroke-opacity',0);});
+}
+function chart2(R){
+  const s=document.getElementById('c2'); s.innerHTML=''; const pun=avg(R,'pun');
+  const v=Object.keys(Z).map(k=>({k,d:avg(R,k)-pun})).sort((a,b)=>b.d-a.d);
+  const m=Math.max(...v.map(o=>Math.abs(o.d)),1)*1.15, cx=250, w=170, bh=26;
+  s.appendChild(el('line',{x1:cx,x2:cx,y1:4,y2:v.length*32+6,stroke:'#9aa9a6'}));
+  v.forEach((o,i)=>{const yy=10+i*32, len=Math.abs(o.d)/m*w; const r=el('rect',{x:o.d>=0?cx:cx-len,y:yy,width:Math.max(len,1),height:bh,rx:3,fill:o.k===zone?'#c0702f':(o.d>=0?'#145858':'#8fb3aa')}); const tt=el('title',{},Z[o.k]+': '+(o.d>=0?'+':'')+f1(o.d)+' €/MWh rispetto al PUN'); r.appendChild(tt); s.appendChild(r);
+    s.appendChild(el('text',{x:o.d>=0?cx-8:cx+8,y:yy+17,'text-anchor':o.d>=0?'end':'start',fill:'#172f35'},Z[o.k]));
+    s.appendChild(el('text',{x:o.d>=0?cx+len+6:cx-len-6,y:yy+17,'text-anchor':o.d>=0?'start':'end',fill:'#172f35'},(o.d>=0?'+':'')+f1(o.d)));});
+}
+function chart3(){
+  const s=document.getElementById('c3'); s.innerHTML=''; const L=36,W=440,T=10,B=225; const ys=Object.keys(D.shape).map(Number);
+  const all=ys.flatMap(y=>D.shape[y]); const mn=Math.min(...all)*0.97, mx=Math.max(...all)*1.03;
+  const x=h=>L+(h)*(W-L-10)/23, y=v=>B-(v-mn)/(mx-mn)*(B-T);
+  [0.8,1,1.2,1.4].filter(t=>t>mn&&t<mx).forEach(t=>{s.appendChild(el('line',{x1:L,x2:W-10,y1:y(t),y2:y(t),stroke:t===1?'#9aa9a6':'#e4ece9'})); s.appendChild(el('text',{x:L-6,y:y(t)+4,'text-anchor':'end'},f1(t)));});
+  [0,6,12,18,23].forEach(h=>s.appendChild(el('text',{x:x(h),y:B+18,'text-anchor':'middle'},(h)+'–'+(h+1))));
+  ys.forEach(yr=>{ if(yr===year) return; s.appendChild(el('polyline',{points:D.shape[yr].map((v,h)=>x(h)+','+y(v)).join(' '),fill:'none',stroke:'#c9d6d2','stroke-width':1.4}));});
+  const p=el('polyline',{points:D.shape[year].map((v,h)=>x(h)+','+y(v)).join(' '),fill:'none',stroke:'#145858','stroke-width':2.6}); s.appendChild(p);
+  D.shape[year].forEach((v,h)=>{const c=el('circle',{cx:x(h),cy:y(v),r:7,fill:'transparent'}); c.appendChild(el('title',{},'ore '+h+'–'+(h+1)+', '+year+': '+f1(v)+' × media')); s.appendChild(c);});
+  const ysel=document.getElementById('yrsel'); ysel.innerHTML='Anno in evidenza: '; ys.forEach(yr=>{const b=document.createElement('button'); b.textContent=yr; b.style.cssText='font:inherit;margin-right:.3rem;padding:0 .35rem;border:1px solid #a9c5bd;border-radius:.3rem;cursor:pointer;background:'+(yr===year?'#145858':'#fff')+';color:'+(yr===year?'#fff':'#172f35'); b.setAttribute('aria-pressed',yr===year); b.onclick=()=>{year=yr; chart3();}; ysel.appendChild(b);});
+}
+function draw(){ [...pb.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===per)); const R=rows(); kpis(R); chart1(R); chart2(R); }
+draw(); chart3();
+</script>
+</body>
+</html>

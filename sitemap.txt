@@ -8,3 +8,4 @@ https://manuel-sorrentino.github.io/manuel-sorrentino-portfolio/profile-en.html
 https://manuel-sorrentino.github.io/manuel-sorrentino-portfolio/laboratorio-var.html
 https://manuel-sorrentino.github.io/manuel-sorrentino-portfolio/margine-affitti-brevi.html
 https://manuel-sorrentino.github.io/manuel-sorrentino-portfolio/prezzi-luce-gas-gme.html
+https://manuel-sorrentino.github.io/manuel-sorrentino-portfolio/dashboard-prezzi-energia.html
