@@ -2,10 +2,10 @@
 
 Portfolio di Manuel Sorrentino, laureato in Economia e Gestione delle Imprese a Roma, con lavori su Value at Risk, mercati energetici e analisi dei dati.
 
-- [Profilo e progetti](https://manuelsorrentino84-crypto.github.io/manuel-sorrentino-portfolio/)
-- [Tesi sul rischio nei mercati italiani del gas e dell’elettricità](https://manuelsorrentino84-crypto.github.io/manuel-sorrentino-portfolio/value-at-risk.html)
-- [Laboratorio interattivo sul VaR storico](https://manuelsorrentino84-crypto.github.io/manuel-sorrentino-portfolio/laboratorio-var.html)
-- [Professional profile in English](https://manuelsorrentino84-crypto.github.io/manuel-sorrentino-portfolio/profile-en.html)
+- [Profilo e progetti](https://manuel-sorrentino.github.io/manuel-sorrentino-portfolio/)
+- [Tesi sul rischio nei mercati italiani del gas e dell’elettricità](https://manuel-sorrentino.github.io/manuel-sorrentino-portfolio/value-at-risk.html)
+- [Laboratorio interattivo sul VaR storico](https://manuel-sorrentino.github.io/manuel-sorrentino-portfolio/laboratorio-var.html)
+- [Professional profile in English](https://manuel-sorrentino.github.io/manuel-sorrentino-portfolio/profile-en.html)
 
 ## Riprodurre il laboratorio
 
