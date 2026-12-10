@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Value at Risk under Regime Change: Evidence from Italian Power and Gas Markets during the 2021–2022 Energy Crisis | Manuel Sorrentino</title>
+  <meta name="description" content="Working paper by Manuel Sorrentino on Value at Risk backtesting for Italian power (PUN) and gas (PSV, TTF) prices during and after the 2021–2022 energy crisis.">
+  <link rel="canonical" href="https://manuel-sorrentino.github.io/manuel-sorrentino-portfolio/working-paper-var-regime-change.html">
+  <link rel="stylesheet" href="./style.css">
+  <meta name="citation_title" content="Value at Risk under Regime Change: Evidence from Italian Power and Gas Markets during the 2021–2022 Energy Crisis">
+  <meta name="citation_author" content="Sorrentino, Manuel">
+  <meta name="citation_author_institution" content="Università Telematica Internazionale UNINETTUNO">
+  <meta name="citation_author_orcid" content="0009-0000-1854-9913">
+  <meta name="citation_publication_date" content="2026/12/10">
+  <meta name="citation_technical_report_institution" content="Zenodo">
+  <meta name="citation_technical_report_number" content="Working paper, version 2.1">
+  <meta name="citation_doi" content="10.5281/zenodo.25045080">
+  <meta name="citation_language" content="en">
+  <meta name="citation_keywords" content="Value at Risk; backtesting; energy price risk; regime change; Expected Shortfall; GARCH; mean reversion; PUN; PSV; TTF">
+  <meta name="citation_pdf_url" content="https://manuel-sorrentino.github.io/manuel-sorrentino-portfolio/files/Sorrentino_2026_Value_at_Risk_under_Regime_Change.pdf">
+  <meta name="citation_abstract_html_url" content="https://manuel-sorrentino.github.io/manuel-sorrentino-portfolio/working-paper-var-regime-change.html">
+  <meta name="DC.title" content="Value at Risk under Regime Change: Evidence from Italian Power and Gas Markets during the 2021–2022 Energy Crisis">
+  <meta name="DC.creator" content="Sorrentino, Manuel">
+  <meta name="DC.date" content="2026-12-10">
+  <meta name="DC.identifier" content="doi:10.5281/zenodo.25045080">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Value at Risk under Regime Change: Evidence from Italian Power and Gas Markets during the 2021–2022 Energy Crisis">
+  <meta property="og:url" content="https://manuel-sorrentino.github.io/manuel-sorrentino-portfolio/working-paper-var-regime-change.html">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"Value at Risk under Regime Change: Evidence from Italian Power and Gas Markets during the 2021–2022 Energy Crisis","author":{"@type":"Person","name":"Manuel Sorrentino","sameAs":["https://orcid.org/0009-0000-1854-9913","https://www.linkedin.com/in/manuelsorrentino/"]},"datePublished":"2026-12-10","version":"2.1","identifier":"https://doi.org/10.5281/zenodo.25045080","url":"https://manuel-sorrentino.github.io/manuel-sorrentino-portfolio/working-paper-var-regime-change.html","encoding":{"@type":"MediaObject","contentUrl":"https://manuel-sorrentino.github.io/manuel-sorrentino-portfolio/files/Sorrentino_2026_Value_at_Risk_under_Regime_Change.pdf","encodingFormat":"application/pdf"},"publisher":{"@type":"Organization","name":"Zenodo"},"inLanguage":"en"}</script>
+</head>
+<body>
+  <header><div class="bar"><a class="brand" href="./">Manuel Sorrentino</a><nav aria-label="Main navigation"><a href="./">Home</a><a href="./profilo.html">Profilo</a><a href="./value-at-risk.html">Tesi</a><a href="./articoli.html">Pubblicazioni</a><a href="./profile-en.html">English</a></nav></div></header>
+  <main>
+    <h1>Value at Risk under Regime Change: Evidence from Italian Power and Gas Markets during the 2021–2022 Energy Crisis</h1>
+    <p><strong>Manuel Sorrentino</strong> · Università Telematica Internazionale UNINETTUNO · ORCID <a href="https://orcid.org/0009-0000-1854-9913">0009-0000-1854-9913</a></p>
+    <p>Working paper, version 2.1, December 2026 · DOI <a href="https://doi.org/10.5281/zenodo.25045080">10.5281/zenodo.25045080</a></p>
+    <p><a href="./files/Sorrentino_2026_Value_at_Risk_under_Regime_Change.pdf" style="display:inline-block;padding:.55rem .9rem;border-radius:.4rem;background:#145858;color:#fff;text-decoration:none">Download PDF</a></p>
+    <h2>Abstract</h2>
+    <p>This paper evaluates how standard one-day 99% Value at Risk (VaR) models performed on the Italian power price (PUN), the Italian gas price (PSV) and the Dutch TTF gas benchmark during the 2021–2022 European energy crisis, and how they performed afterwards. Using 502 daily log-returns, each model is calibrated on January–July 2021 and evaluated on August 2021–December 2022. With static calibration, parametric, historical-simulation and Monte Carlo (GBM) VaR fail on every series, with breach rates of 4.75% to 10.89% against a nominal 1%. Models that update daily do much better: EWMA and GARCH(1,1) with Student-t errors re-estimated every day cut breach rates to 2.0–2.8%, still above target. A mean-reverting model of log prices covers the power price well (1.96%) but fails on gas, where no mean reversion was visible before the crisis. Pre-crisis Expected Shortfall understates the realised crisis tail by 1.9 to 2.7 times. On an extended GME sample (January 2023–November 2026, 1,430 days) a rolling GARCH-t model is the only one whose coverage is not rejected for both series and both tails, while EWMA understates the risk of price spikes for buyers. The results support daily-updated conditional models, stressed calibration and explicit stress testing alongside VaR in energy risk management.</p>
+    <p><strong>Keywords:</strong> Value at Risk; backtesting; energy price risk; regime change; Expected Shortfall; GARCH; mean reversion. <strong>JEL:</strong> C52, C58, G32, Q41, Q43.</p>
+    <h2>Related</h2>
+    <ul>
+      <li>Code and data pipeline: <a href="https://github.com/manuel-sorrentino/italian-power-gas-prices-sql-powerbi">GitHub repository</a> (DOI <a href="https://doi.org/10.5281/zenodo.25045136">10.5281/zenodo.25045136</a>)</li>
+      <li>Interactive dashboard with monthly price risk: <a href="./dashboard-prezzi-energia.html">Italian power and gas prices</a></li>
+      <li>Dataset: <a href="https://www.kaggle.com/datasets/manuelsorrentino/italian-power-and-gas-prices-2021-2026-gme">Kaggle</a></li>
+    </ul>
+    <h2>Cite as</h2>
+    <p>Sorrentino, M. (2026) <em>Value at Risk under Regime Change: Evidence from Italian Power and Gas Markets during the 2021–2022 Energy Crisis</em>. Working paper, version 2.1. Zenodo. https://doi.org/10.5281/zenodo.25045080</p>
+  </main>
+  <footer><div class="footer"><span>Manuel Sorrentino · Roma</span><a href="https://www.linkedin.com/in/manuelsorrentino/">LinkedIn</a></div></footer>
+</body>
+</html>
