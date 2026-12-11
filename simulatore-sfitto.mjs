@@ -113,6 +113,6 @@ if (typeof document !== "undefined") {
 
   form.addEventListener("input", update);
   form.addEventListener("submit", event => { event.preventDefault(); update(); });
-  form.addEventListener("reset", () => queueMicrotask(update));
+  form.addEventListener("reset", () => requestAnimationFrame(update));
   update();
 }
