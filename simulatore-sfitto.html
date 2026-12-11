@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quanto costa una camera vuota? | Manuel Sorrentino</title>
+  <meta name="description" content="Simulatore di Manuel Sorrentino per confrontare due scenari di locazione e calcolare la soglia di sfitto a parità di risultato. Con modello Excel.">
+  <meta name="author" content="Manuel Sorrentino">
+  <link rel="canonical" href="https://manuel-sorrentino.github.io/manuel-sorrentino-portfolio/simulatore-sfitto.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:title" content="Quanto costa una camera vuota? | Manuel Sorrentino">
+  <meta property="og:description" content="Confronta due canoni, cambia i giorni di sfitto e calcola quando cambia la scelta. Simulatore online ed Excel.">
+  <meta property="og:url" content="https://manuel-sorrentino.github.io/manuel-sorrentino-portfolio/simulatore-sfitto.html">
+  <meta property="og:image" content="https://manuel-sorrentino.github.io/manuel-sorrentino-portfolio/files/simulatore-sfitto-anteprima.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Quanto costa una camera vuota? Simulatore di Manuel Sorrentino">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="./style.css">
+  <style>
+    main.vacancy { max-width: 62rem; }
+    .vacancy h1 { line-height: 1.15; margin-bottom: .65rem; }
+    .vacancy .intro { max-width: 55ch; font-size: 1.12rem; }
+    .vacancy .byline { margin-bottom: 1.6rem; }
+    .vacancy form, .vacancy .panel { padding: clamp(1rem, 3vw, 1.5rem); background: white; border: 1px solid #cfe0da; border-radius: 1rem; margin-block: 1.25rem; }
+    .vacancy .scenarios, .vacancy .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
+    .vacancy fieldset { min-width: 0; border: 1px solid #cfe0da; border-radius: .75rem; margin: 0; padding: 1rem; }
+    .vacancy legend { font-weight: 700; padding-inline: .35rem; }
+    .vacancy label { display: block; font-size: .95rem; font-weight: 600; }
+    .vacancy label + label { margin-top: .75rem; }
+    .vacancy input { display: block; width: 100%; padding: .5rem .65rem; border: 1px solid #638279; border-radius: .4rem; font: inherit; color: inherit; background: #f9fcfb; }
+    .vacancy .horizon { max-width: 16rem; margin-bottom: 1rem; }
+    .vacancy .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin-top: 1rem; }
+    .vacancy button, .vacancy .download { padding: .6rem .9rem; border: 1px solid #14584e; border-radius: .45rem; color: #14584e; background: white; font: inherit; cursor: pointer; }
+    .vacancy .download { color: white; background: #14584e; font-weight: 650; }
+    .vacancy :focus-visible { outline: 3px solid #a34a10; outline-offset: 3px; }
+    .vacancy .metric { padding: .9rem 1rem; border-radius: .75rem; background: #edf6f1; }
+    .vacancy .metric p { margin: 0; }
+    .vacancy .metric strong { display: block; font-size: clamp(1.45rem, 4vw, 2.2rem); font-variant-numeric: tabular-nums; }
+    .vacancy .scroll-table { overflow-x: auto; }
+    .vacancy table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    .vacancy th, .vacancy td { text-align: right; padding: .5rem .65rem; border-bottom: 1px solid #dce7e2; }
+    .vacancy th:first-child { text-align: left; }
+    .vacancy tbody tr.current-scenario, .vacancy .metrics tbody tr:first-child { background: #edf6f1; font-weight: 700; }
+    .vacancy .status:empty { display: none; }
+    .vacancy .status { color: #8b241a; }
+  </style>
+</head>
+<body>
+<header><nav aria-label="Navigazione principale"><a href="./">Home</a><a href="./profilo.html">Profilo</a><a href="./articoli.html">Articoli e pubblicazioni</a></nav></header>
+<main class="vacancy">
+  <h1>Quanto costa una camera vuota?</h1>
+  <p class="intro">Un canone più alto compensa qualche giorno in più di sfitto? Confronta due scenari di locazione sullo stesso periodo e scopri quando cambia il risultato.</p>
+  <p class="byline">Un progetto di <a href="./profilo.html">Manuel Sorrentino</a> per l’analisi economica delle locazioni.</p>
+  <form id="vacancy-form" aria-labelledby="scenario-heading">
+    <h2 id="scenario-heading">Imposta il confronto</h2>
+    <label class="horizon" for="horizon">Periodo di analisi (giorni)<input required type="number" id="horizon" min="1" max="365" step="1" value="90"></label>
+    <div class="scenarios">
+      <fieldset><legend>Scenario A · Base</legend><label for="a-rent">Canone mensile (€)<input required type="number" id="a-rent" min="0" max="100000" step="0.01" value="850"></label>
+<label for="a-vacant">Giorni di sfitto<input required type="number" id="a-vacant" min="0" max="90" step="1" value="12"></label>
+<label for="a-cost">Costi mensili a camera occupata (€)<input required type="number" id="a-cost" min="0" max="100000" step="0.01" value="0"></label>
+<label for="a-turnover">Costi una tantum nel periodo (€)<input required type="number" id="a-turnover" min="0" max="100000" step="0.01" value="0"></label></fieldset>
+      <fieldset><legend>Scenario B · Alternativa</legend><label for="b-rent">Canone mensile (€)<input required type="number" id="b-rent" min="0" max="100000" step="0.01" value="800"></label>
+<label for="b-vacant">Giorni di sfitto<input required type="number" id="b-vacant" min="0" max="90" step="1" value="4"></label>
+<label for="b-cost">Costi mensili a camera occupata (€)<input required type="number" id="b-cost" min="0" max="100000" step="0.01" value="0"></label>
+<label for="b-turnover">Costi una tantum nel periodo (€)<input required type="number" id="b-turnover" min="0" max="100000" step="0.01" value="0"></label></fieldset>
+    </div>
+    <div class="actions"><a class="download" href="./files/Simulatore_sfitto_Manuel_Sorrentino.xlsx" download>Scarica il modello Excel</a><button type="reset">Ripristina l’esempio</button></div>
+    <p id="form-status" class="status" role="status"></p>
+    <noscript><p>Attiva JavaScript per aggiornare i risultati oppure usa il modello Excel.</p></noscript>
+  </form>
+  <div id="results">
+    <section class="panel" aria-labelledby="result-heading">
+      <h2 id="result-heading">Risultati</h2>
+      <div class="summary" aria-live="polite" aria-atomic="true">
+        <div class="metric"><p>Differenza B − A</p><strong id="delta">+83,33 €</strong><p id="preference">Lo scenario B ha un risultato superiore.</p></div>
+        <div class="metric"><p>Sfitto massimo di B per eguagliare o superare A</p><strong id="limit">7 giorni</strong><p id="limit-note">Pareggio teorico a 7,13 giorni. La soglia intera include eventuali pareggi.</p></div>
+      </div>
+      <div class="scroll-table"><table class="metrics" aria-label="Dettaglio dei risultati">
+        <thead><tr><th scope="col">Voce nel periodo</th><th scope="col">Scenario A</th><th scope="col">Scenario B</th></tr></thead>
+        <tbody><tr><th scope="row">Risultato nel periodo</th><td id="a-net">2.210,00 €</td><td id="b-net">2.293,33 €</td></tr>
+<tr><th scope="row">Giorni occupati</th><td id="a-occupied">78</td><td id="b-occupied">86</td></tr>
+<tr><th scope="row">Tasso di occupazione</th><td id="a-occupancy">86,7%</td><td id="b-occupancy">95,6%</td></tr>
+<tr><th scope="row">Canoni maturati</th><td id="a-revenue">2.210,00 €</td><td id="b-revenue">2.293,33 €</td></tr>
+<tr><th scope="row">Costi a camera occupata</th><td id="a-occupied-cost">0,00 €</td><td id="b-occupied-cost">0,00 €</td></tr>
+<tr><th scope="row">Costi una tantum</th><td id="a-turnover-result">0,00 €</td><td id="b-turnover-result">0,00 €</td></tr></tbody>
+      </table></div>
+    </section>
+    <section class="panel" aria-labelledby="sensitivity-heading">
+      <h2 id="sensitivity-heading">Come cambia il risultato al variare dello sfitto</h2>
+      <p>I valori di A restano fissi. La tabella mostra alcuni giorni di sfitto di B, compresi quelli vicini al pareggio quando esiste.</p>
+      <div class="scroll-table"><table aria-label="Sensibilità del risultato allo sfitto">
+        <thead><tr><th scope="col">Sfitto di B (giorni)</th><th scope="col">Risultato B</th><th scope="col">Differenza B − A</th></tr></thead>
+        <tbody id="sensitivity"><tr><th scope="row">7</th><td>2.213,33 €</td><td>+3,33 €</td></tr><tr><th scope="row">8</th><td>2.186,67 €</td><td>−23,33 €</td></tr></tbody>
+      </table></div>
+    </section>
+  </div>
+  <section class="panel" aria-labelledby="method-heading">
+    <h2 id="method-heading">Ipotesi di calcolo</h2>
+    <p>Per ciascuno scenario, il risultato è pari ai giorni occupati moltiplicati per la differenza tra canone e costo mensile a camera occupata, divisa per 30. Dal totale si sottraggono i costi una tantum del periodo, per esempio pulizia di fine locazione o nuova promozione, se pertinenti.</p>
+    <p>Le cifre iniziali sono simulate. Il modello usa mesi convenzionali da 30 giorni e assume un canone costante, incassi regolari e costi variabili proporzionali ai giorni occupati. Il calcolo è prima di imposte, finanziamento e costi fissi. La soglia massima di sfitto è mostrata quando ogni giorno occupato genera un margine positivo per B.</p>
+    <p>Altri progetti sul tema includono la <a href="./valutazione-immobile-roma.html">valutazione di un bilocale a Roma</a> e l’<a href="./margine-affitti-brevi.html">analisi del margine degli affitti brevi</a>.</p>
+  </section>
+</main>
+<footer><p>Manuel Sorrentino</p></footer>
+<script type="module" src="./simulatore-sfitto.mjs"></script>
+</body>
+</html>
