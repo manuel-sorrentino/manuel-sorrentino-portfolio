@@ -21,3 +21,9 @@ p { max-width: 65ch; }
 .cards strong, .cards span { display: block; }
 .cards span { margin-top: .35rem; color: #304b49; }
 .footer { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+.hero { display: flex; gap: clamp(1.25rem, 4vw, 2.5rem); align-items: center; flex-wrap: wrap; }
+.hero > div { flex: 1 1 20rem; }
+.avatar { width: 10rem; height: 10rem; border-radius: 50%; object-fit: cover; border: 3px solid #fff; box-shadow: 0 0 0 1px #a9c5bd; }
+.cv { padding-left: 1.1rem; max-width: 65ch; }
+.cv li { margin-bottom: .6rem; }
