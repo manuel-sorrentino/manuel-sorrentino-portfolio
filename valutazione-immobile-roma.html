@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Quanto vale un bilocale a Roma: affitto breve o affitto lungo? | Manuel Sorrentino</title>
-  <meta name="description" content="Caso di studio di Manuel Sorrentino: valutazione con flussi di cassa scontati (DCF) di un bilocale a Roma, zona San Giovanni, in affitto breve e in affitto lungo, con dati OMI, Airbtics e AIGAB e modello Excel scaricabile.">
+  <meta name="description" content="Caso di studio di Manuel Sorrentino: valutazione con flussi di cassa scontati (DCF) di un bilocale a Roma, zona San Giovanni, in affitto breve e in affitto lungo, con modello DCF, comparabili di locazione, sensibilità allo sfitto, Excel e SQL.">
   <link rel="canonical" href="https://manuelsorrentino.com/valutazione-immobile-roma.html">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="icon" href="./favicon.ico" sizes="any">
@@ -14,8 +14,8 @@
   <meta property="og:title" content="Quanto vale un bilocale a Roma: affitto breve o affitto lungo?">
   <meta property="og:description" content="Valutazione DCF di un bilocale a Roma con modello Excel: rendimenti, TIR, valore massimo pagabile e scenari.">
   <meta property="og:url" content="https://manuelsorrentino.com/valutazione-immobile-roma.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Quanto vale un bilocale a Roma: affitto breve o affitto lungo?","description":"Valutazione DCF di un bilocale a Roma in affitto breve e in affitto lungo, con modello Excel.","author":{"@type":"Person","name":"Manuel Sorrentino","url":"https://manuelsorrentino.com/profilo.html","sameAs":["https://www.linkedin.com/in/manuelsorrentino/","https://orcid.org/0009-0000-1854-9913"]},"datePublished":"2026-12-10","mainEntityOfPage":"https://manuelsorrentino.com/valutazione-immobile-roma.html","inLanguage":"it"}</script>
-  <style>table{border-collapse:collapse;width:100%;max-width:46rem;margin:.6rem 0 1.2rem}caption{text-align:left;margin-bottom:.6rem}th,td{padding:.45rem .6rem;border-bottom:1px solid #a9c5bd;text-align:start}thead th:not(:first-child),td{text-align:end}.src{font-size:.9rem;color:#4c6563}.dl{display:inline-block;margin:.4rem 0 1rem;padding:.55rem .9rem;border-radius:.4rem;background:#145858;color:#fff;text-decoration:none}</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Quanto vale un bilocale a Roma: affitto breve o affitto lungo?","description":"Valutazione DCF di un bilocale a Roma in affitto breve e in affitto lungo, con modello Excel.","author":{"@type":"Person","name":"Manuel Sorrentino","url":"https://manuelsorrentino.com/profilo.html","sameAs":["https://www.linkedin.com/in/manuelsorrentino/","https://orcid.org/0009-0000-1854-9913"]},"datePublished":"2026-12-10","dateModified":"2026-12-13","mainEntityOfPage":"https://manuelsorrentino.com/valutazione-immobile-roma.html","inLanguage":"it"}</script>
+  <style>table{border-collapse:collapse;width:100%;max-width:46rem;margin:.6rem 0 1.2rem}caption{text-align:left;margin-bottom:.6rem}th,td{padding:.45rem .6rem;border-bottom:1px solid #a9c5bd;text-align:start}thead th:not(:first-child),td{text-align:end}.src{font-size:.9rem;color:#4c6563}.dl{display:inline-block;margin:.4rem 0 1rem;padding:.55rem .9rem;border-radius:.4rem;background:#145858;color:#fff;text-decoration:none}.table-wrap{overflow-x:auto}.table-wrap table{min-width:31rem}.table-wrap small{color:#4c6563}.table-wrap th:last-child,.table-wrap td:last-child{text-align:start}</style>
   <meta property="og:image" content="https://manuelsorrentino.com/img/og-manuel-sorrentino.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -27,11 +27,11 @@
   <main>
     <h1>Quanto vale un bilocale a Roma: affitto breve o affitto lungo?</h1>
     <p>Di <a href="./profilo.html" rel="author">Manuel Sorrentino</a> · dicembre 2026</p>
-    <p class="lead">Un bilocale di 60 m² in zona San Giovanni, valutato come investimento con i flussi di cassa scontati. Con le ipotesi di mercato attuali l’affitto breve rende quasi tre volte l’affitto lungo, ma a un rendimento richiesto del 7% nessuna delle due strategie giustifica il prezzo di mercato.</p>
+    <p class="lead">Un bilocale di 60 m² in zona San Giovanni, valutato come investimento con i flussi di cassa scontati. Nel DCF l’affitto breve genera quasi tre volte il flusso di cassa dell’affitto lungo dopo le imposte. Al rendimento richiesto del 7%, il prezzo ipotizzato supera la soglia d’acquisto di entrambe le strategie. La <a href="#sfitto-e-valore">nuova analisi di comparabili e sfitto</a> mostra quanto cambia il valore al variare dell’occupazione.</p>
     <a class="dl" href="./files/Valutazione_bilocale_Roma_affitto_breve_vs_lungo.xlsx">Scarica il modello Excel</a> <a class="dl" href="./calcolatore-affitti-roma.html">Prova il calcolatore online</a>
 
     <h2>Le ipotesi</h2>
-    <p>Prezzo di 3.900 €/m², il valore centrale delle quotazioni OMI delle zone Appio Latino e Appio Metronio (3.300–4.800 €/m² nel secondo semestre 2025), cioè 234.000 € più l’8% di costi di acquisto. Per l’affitto breve: tariffa media di 135 € a notte e occupazione del 70%, tra il 68% rilevato da AIGAB per Roma nel 2025 e la mediana del 77% stimata da Airbtics, che indica una tariffa mediana cittadina di 145 €. Per l’affitto lungo: 12,5 €/m² al mese, il centro della forchetta OMI di zona. Cedolare secca al 21% in entrambi i casi, come previsto per il primo immobile in affitto breve dalla Legge di Bilancio 2026. Tutte le ipotesi sono modificabili nel foglio <em>Ipotesi</em>.</p>
+    <p>Prezzo di 3.900 €/m², un’ipotesi compresa nell’intervallo delle quotazioni OMI delle zone Appio Latino e Appio Metronio (3.300–4.800 €/m² nel secondo semestre 2025), cioè 234.000 € più l’8% di costi di acquisto. Per l’affitto breve: tariffa media di 135 € a notte e occupazione del 70%, tra il 68% rilevato da AIGAB per Roma nel 2025 e la mediana del 77% stimata da Airbtics, che indica una tariffa mediana cittadina di 145 €. Per l’affitto lungo: 12,5 €/m² al mese, il centro della forchetta OMI di zona. Il DCF assume la cedolare al 21% per un immobile scelto in affitto breve e per lo scenario a canone libero in affitto lungo. Tutte le ipotesi sono modificabili nel foglio <em>Ipotesi</em>.</p>
 
     <h2>I risultati</h2>
     <table>
@@ -53,12 +53,47 @@
     <p>Il confronto è onesto solo se si conta la gestione. Con un gestore esterno al 20% dei ricavi il rendimento netto dell’affitto breve scende all’1,4%, lo stesso dell’affitto lungo, e l’occupazione di pareggio tra le due strategie sale al 70%. Gestendo in proprio basta il 40%. In pratica, gran parte del vantaggio dell’affitto breve è la remunerazione del tempo di chi lo gestisce.</p>
 
     <h2>Che cosa conta di più</h2>
-    <p>La tabella di sensibilità del foglio <em>Scenari</em> mostra che con il 60% di occupazione e 115 € a notte il rendimento netto scende al 2,1%, mentre con l’85% e 165 € supera il 7%. Dieci euro in più sulla tariffa valgono più di cinque punti di occupazione. Per chi valuta un acquisto, la domanda giusta non è quanto rende l’immobile oggi, ma quale prezzo rende accettabile il rendimento: con queste ipotesi, circa 188.000 €, il 20% sotto il prezzo di mercato.</p>
+    <p>La tabella di sensibilità del foglio <em>Scenari</em> mostra che con il 60% di occupazione e 115 € a notte il rendimento netto scende al 2,1%, mentre con l’85% e 165 € supera il 7%. Dieci euro in più sulla tariffa valgono più di cinque punti di occupazione. Nel DCF il prezzo massimo indicativo per l’affitto breve è circa 188.000 €, il 20% sotto il prezzo d’acquisto ipotizzato. Il calcolo mantiene il valore di rivendita e i costi di acquisto dello scenario iniziale.</p>
+
+
+    <section aria-labelledby="sfitto-e-valore">
+      <h2 id="sfitto-e-valore">Quanto pesa lo sfitto sul valore del bilocale?</h2>
+      <p>Con un canone di 1.200 € al mese, cinque punti di occupazione in più generano <strong>720 € di reddito operativo annuo aggiuntivo</strong>. A un tasso di capitalizzazione ipotetico del 4,5%, la differenza corrisponde a <strong>16.000 € di valore indicativo</strong>. Il confronto isola lo sfitto a canone e costi costanti.</p>
+      <h3>Come ho scelto il canone di scenario</h3>
+      <p>Ho rilevato sette offerte di bilocali tra 55 e 65 m² a San Giovanni, Re di Roma e Villa Fiorelli il 13 dicembre 2026. La mediana dei cinque annunci inclusi è <strong>20,31 €/m² al mese</strong>, circa <strong>1.219 € su 60 m²</strong>. Uso 1.200 € come ipotesi arrotondata per questa simulazione. Due offerte esplicitamente transitorie sono escluse. Nei cinque annunci inclusi le condizioni variano. Un annuncio indica un 4+4, uno propone 3+2 o locazione per studenti e tre non precisano la durata.</p>
+      <div class="table-wrap" role="region" aria-label="Annunci utilizzati nel confronto" tabindex="0"><table>
+        <caption>Annunci pubblici consultati il 13 dicembre 2026. Canoni mensili richiesti, con spese accessorie variabili.</caption>
+        <thead><tr><th scope="col">Zona e caratteristiche</th><th scope="col">m²</th><th scope="col">Canone</th><th scope="col">Condizioni</th></tr></thead>
+        <tbody>
+        <tr><th scope="row"><a href="https://www.idealista.it/immobile/13348557/">Via Ferento</a><br><small>Balcone, cucina arredata</small></th><td>60</td><td>1200 €</td><td>Durata non indicata</td></tr>
+        <tr><th scope="row"><a href="https://www.idealista.it/immobile/37128602/">Via Taranto · Villa Fiorelli</a><br><small>Piano intermedio, stabile d’epoca</small></th><td>55</td><td>1200 €</td><td>4+4 indicato</td></tr>
+        <tr><th scope="row"><a href="https://www.idealista.it/immobile/37641988/">Viale Carlo Felice</a><br><small>Ristrutturato, arredo parziale</small></th><td>55</td><td>1300 €</td><td>3+2 o locazione per studenti</td></tr>
+        <tr><th scope="row"><a href="https://www.idealista.it/immobile/36803161/">Via Federico Sclopis · 1º piano</a><br><small>Stabile riqualificato</small></th><td>64</td><td>1300 €</td><td>Durata non indicata</td></tr>
+        <tr><th scope="row"><a href="https://www.idealista.it/immobile/36794725/">Via Federico Sclopis · piano terra</a><br><small>Stabile riqualificato, piano terra</small></th><td>63</td><td>1150 €</td><td>Durata non indicata</td></tr>
+        <tr><th scope="row"><a href="https://www.idealista.it/immobile/36555743/">Via Vetulonia</a><br><small>Arredato, seminterrato catastale</small></th><td>62</td><td>1300 €</td><td>Solo transitorio, 12–18 mesi · escluso</td></tr>
+        <tr><th scope="row"><a href="https://www.idealista.it/immobile/33123853/">Via Vercelli</a><br><small>Arredato, vicino alla metro</small></th><td>65</td><td>1700 €</td><td>Contratto transitorio · escluso</td></tr>
+        </tbody>
+      </table></div>
+      <p>Il campione è piccolo. Due offerte provengono dallo stesso stabile e i canoni sono prezzi richiesti. La mediana orienta lo scenario e lascia aperta la verifica di contratti firmati, trattativa, stato dell’immobile e differenze di microzona. Il canone di 750 € nel DCF in alto deriva invece dall’ipotesi OMI storica del modello.</p>
+      <h3>Tre scenari sullo stesso immobile</h3>
+      <p>Per un bilocale di 60 m² assumo 1.200 € al mese, 2.400 € di costi operativi annui e un tasso di capitalizzazione del 4,5%. Il reddito operativo netto è il canone incassato meno i costi operativi, prima di imposte sul reddito, finanziamento e investimenti straordinari. Il valore indicativo è il reddito operativo netto diviso per il tasso. Queste ipotesi restano distinte dal DCF e dal suo rendimento richiesto del 7%.</p>
+      <div class="table-wrap" role="region" aria-label="Scenari di occupazione e valore" tabindex="0"><table>
+        <caption>Sensibilità a sfitto e occupazione annui, a parità delle altre ipotesi</caption>
+        <thead><tr><th scope="col">Scenario</th><th scope="col">Occupazione</th><th scope="col">Canone incassato</th><th scope="col">NOI</th><th scope="col">Valore indicativo</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Sfitto elevato</th><td>85%</td><td>12.240 €</td><td>9840 €</td><td>218.667 €</td></tr>
+        <tr><th scope="row">Base</th><td>90%</td><td>12.960 €</td><td>10.560 €</td><td>234.667 €</td></tr>
+        <tr><th scope="row">Sfitto contenuto</th><td>95%</td><td>13.680 €</td><td>11.280 €</td><td>250.667 €</td></tr>
+        </tbody>
+      </table></div>
+      <p><a class="dl" href="./files/Bilocale_Roma_Sfitto_Manuel_Sorrentino.xlsx" download>Scarica scenari e comparabili in Excel</a> <a class="dl" href="./files/comparabili-bilocale-roma.sql" download>Scarica la query SQL</a></p>
+      <p>La query SQLite include il campione, filtra la metratura e gli annunci ammessi e restituisce la mediana al metro quadro. Per confrontare due canoni su un periodo a scelta, usa il <a href="./simulatore-sfitto.html">simulatore di sfitto</a>.</p>
+    </section>
 
     <h2>Limiti</h2>
-    <p>È un caso di studio, non una stima di un immobile reale: IMU, spese condominiali e costi di acquisto dipendono dalla rendita catastale e dall’immobile. Il modello non considera debito, stagionalità, regolamenti comunali sugli affitti brevi né il rischio di nuove regole fiscali, che nel 2026 hanno già portato la cedolare al 26% dal secondo immobile.</p>
+    <p>È un caso di studio, non una stima di un immobile reale: IMU, spese condominiali e costi di acquisto dipendono dalla rendita catastale e dall’immobile. Il DCF esclude debito, stagionalità, vincoli locali e variazioni fiscali future. Per le locazioni brevi assoggettate a cedolare, dal 2024 si applica il 21% a un’unità scelta e il 26% alle altre ammesse. Nel 2026 il regime è limitato a due appartamenti.</p>
 
-    <p class="src">Fonti: Agenzia delle Entrate, Osservatorio del Mercato Immobiliare, quotazioni II semestre 2025 (elaborazione Delle Vittorie); Immobiliare.it, mercato di Roma, settembre 2026; Airbtics, rendite Airbnb a Roma, novembre 2024 – ottobre 2025; AIGAB, dati 2025 riportati da Il Foglio, 21 febbraio 2026; Legge 30 dicembre 2025, n. 199. Le ipotesi non coperte da fonti sono indicate nel modello.</p>
+    <p class="src">Fonti: Agenzia delle Entrate, Osservatorio del Mercato Immobiliare, quotazioni II semestre 2025 (elaborazione Delle Vittorie); Immobiliare.it, mercato di Roma, settembre 2026; Airbtics, rendite Airbnb a Roma, novembre 2024 – ottobre 2025; AIGAB, dati 2025 riportati da Il Foglio, 21 febbraio 2026; <a href="https://infoprecompilata.agenziaentrate.gov.it/portale/w/faq-ho-piu-redditi-derivanti-da-locazione-breve-come-sono-trattati-nella-dichiarazione-precompilata-">Agenzia delle Entrate, aliquote per le locazioni brevi</a>; <a href="https://www.gazzettaufficiale.it/eli/gu/2026/01/21/16/so/2/sg/pdf#page=8">Legge di bilancio 2026, art. 1, comma 17</a>. Le ipotesi non coperte da fonti sono indicate nel modello.</p>
     <p class="src">Sullo stesso tema: <a href="./margine-affitti-brevi.html">Ricavi in crescita e margine in calo negli affitti brevi</a>.</p>
   </main>
   <footer><div class="footer"><span>Manuel Sorrentino · Roma</span><a href="https://www.linkedin.com/in/manuelsorrentino/">LinkedIn</a> <a href="https://github.com/manuel-sorrentino">GitHub</a> <a href="https://orcid.org/0009-0000-1854-9913">ORCID</a> <a href="https://www.kaggle.com/manuelsorrentino">Kaggle</a> <a href="https://medium.com/@manuel.sorrentino84">Medium</a> <a href="https://www.researchgate.net/profile/Manuel-Sorrentino">ResearchGate</a></div></footer>
