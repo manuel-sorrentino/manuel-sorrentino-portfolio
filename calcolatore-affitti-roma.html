@@ -6,6 +6,8 @@
   <title>Calcolatore affitto breve o affitto lungo a Roma | Manuel Sorrentino</title>
   <meta name="description" content="Calcolatore gratuito di Manuel Sorrentino: conviene l'affitto breve o l'affitto lungo per un appartamento a Roma? Inserisci prezzo, tariffa, occupazione e canone e ottieni rendimento netto, TIR a 10 anni e prezzo massimo da pagare.">
   <link rel="canonical" href="https://manuelsorrentino.com/calcolatore-affitti-roma.html">
+  <link rel="alternate" hreflang="it" href="https://manuelsorrentino.com/calcolatore-affitti-roma.html">
+  <link rel="alternate" hreflang="en" href="https://manuelsorrentino.com/rental-calculator-rome.html">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="icon" href="./favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -40,7 +42,7 @@
   <header><div class="bar"><a class="brand" href="./">Manuel Sorrentino</a><nav aria-label="Navigazione principale"><a href="./">Home</a><a href="./profilo.html">Profilo</a><a href="./articoli.html">Articoli e pubblicazioni</a><a href="./dashboard-prezzi-energia.html">Dashboard energia</a><a href="./calcolatore-affitti-roma.html" aria-current="page">Calcolatore affitti</a><a href="./profile-en.html" lang="en">English</a></nav></div></header>
   <main>
     <h1>Affitto breve o affitto lungo a Roma? Il calcolatore</h1>
-    <p>Di <a href="./profilo.html" rel="author">Manuel Sorrentino</a> · dicembre 2026</p>
+    <p>Di <a href="./profilo.html" rel="author">Manuel Sorrentino</a> · dicembre 2026 · <a href="./rental-calculator-rome.html" hreflang="en" lang="en">English version</a></p>
     <p class="lead">Inserisci i dati del tuo appartamento e confronta le due strategie: rendimento del primo anno, TIR a 10 anni e prezzo massimo che ha senso pagare per ottenere il rendimento che desideri. I valori di partenza sono quelli del <a href="./valutazione-immobile-roma.html">caso di studio del bilocale a San Giovanni</a>.</p>
 
     <form class="calc" id="f" oninput="calc()">
@@ -160,6 +162,8 @@ const ZONE=[["E31", "Acilia Nord (Via Dei Monti Di San Paolo)", 2100, 9.5], ["E8
 const zs=document.getElementById('zona'); ZONE.forEach(z=>{const o=document.createElement('option'); o.value=z[0]; o.textContent=z[1]+' ('+z[0]+')'; zs.appendChild(o);});
 function setZona(){const z=ZONE.find(x=>x[0]===zs.value); if(!z) return; document.getElementById('pmq').value=z[2]; document.getElementById('can').value=z[3]; calc();}
 calc();
+
+(function(){try{const q=new URLSearchParams(location.search).get('zona');const s=document.getElementById('zona');if(q&&s&&[...s.options].some(o=>o.value===q)){s.value=q;setZona();}}catch(e){}})();
 </script>
 </body>
 </html>

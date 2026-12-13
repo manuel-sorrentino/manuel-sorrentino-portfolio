@@ -27,3 +27,5 @@ p { max-width: 65ch; }
 .avatar { width: 10rem; height: 10rem; border-radius: 50%; object-fit: cover; border: 3px solid #fff; box-shadow: 0 0 0 1px #a9c5bd; }
 .cv { padding-left: 1.1rem; max-width: 65ch; }
 .cv li { margin-bottom: .6rem; }
+.btn { display: inline-block; padding: .5rem 1rem; background: #145858; color: #fff; border-radius: .4rem; text-decoration: none; font-weight: 600; }
+.btn:hover { background: #122e31; color: #fff; }

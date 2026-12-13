@@ -6,6 +6,8 @@
   <title>Dashboard prezzi luce e gas in Italia 2021–2026 | Manuel Sorrentino</title>
   <meta name="description" content="Dashboard interattiva dei prezzi mensili dell'elettricità (PUN e zone) e del gas (PSV) in Italia dal 2021 a oggi, con il rischio di prezzo giornaliero (Value at Risk), su dati GME.">
   <link rel="canonical" href="https://manuelsorrentino.com/dashboard-prezzi-energia.html">
+  <link rel="alternate" hreflang="it" href="https://manuelsorrentino.com/dashboard-prezzi-energia.html">
+  <link rel="alternate" hreflang="en" href="https://manuelsorrentino.com/italian-power-gas-prices-dashboard.html">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="icon" href="./favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -46,7 +48,7 @@
   <header><div class="bar"><a class="brand" href="./">Manuel Sorrentino</a><nav aria-label="Navigazione principale"><a href="./">Home</a><a href="./profilo.html">Profilo</a><a href="./articoli.html">Articoli e pubblicazioni</a><a href="./dashboard-prezzi-energia.html" aria-current="page">Dashboard energia</a><a href="./calcolatore-affitti-roma.html">Calcolatore affitti</a><a href="./profile-en.html" lang="en">English</a></nav></div></header>
   <main>
     <h1>Prezzi di luce e gas in Italia, mese per mese</h1>
-    <p class="lead">Dashboard interattiva sui prezzi del mercato del giorno prima: PUN e zone elettriche, gas al PSV. Dati GME da gennaio 2021 a <span id="lastm"></span>, aggiornati ogni mese.</p>
+    <p class="lead">Dashboard interattiva sui prezzi del mercato del giorno prima: PUN e zone elettriche, gas al PSV. Dati GME da gennaio 2021 a <span id="lastm"></span>, aggiornati ogni mese. <a href="./italian-power-gas-prices-dashboard.html" hreflang="en" lang="en">English version</a></p>
 
     <div class="controls">
       <div class="seg" role="group" aria-label="Periodo" id="periods"></div>
@@ -87,7 +89,7 @@
       <div class="legend"><span><i style="background:#145858"></i>VaR 99% medio del mese</span><span><i style="background:#d6e3df;height:.7rem"></i>Variazione giornaliera più ampia del mese</span><span><i style="background:#b3412e;height:.5rem;width:.5rem;border-radius:50%"></i>Mese con superamenti</span></div>
       <svg id="c4" viewBox="0 0 900 300" role="img" aria-label="VaR giornaliero al 99% e variazioni massime mensili"></svg>
       <div class="tip" id="t4"></div>
-      <p class="note">Variazioni percentuali da un giorno di calendario al successivo: per il PUN includono l'effetto dei fine settimana e dei festivi, per questo il VaR dell'elettricità è molto più alto di quello del gas. Il modello è ristimato ogni 20 giorni e aggiorna la volatilità ogni giorno. Metodo e risultati completi nel <a href="https://doi.org/10.5281/zenodo.25045080">working paper</a> (versione 2, dicembre 2026).</p>
+      <p class="note">Variazioni percentuali da un giorno di calendario al successivo: per il PUN includono l'effetto dei fine settimana e dei festivi, per questo il VaR dell'elettricità è molto più alto di quello del gas. Il modello è ristimato ogni 20 giorni e aggiorna la volatilità ogni giorno. Metodo e risultati completi nel <a href="https://doi.org/10.5281/zenodo.25045080">working paper</a> (versione 2.1, dicembre 2026).</p>
     </section>
 
     <p class="note">Fonte: GME, esiti MGP (PUN e prezzi zonali, medie mensili dei prezzi orari) e MGP-GAS (prezzo medio ponderato della negoziazione continua, usato come prezzo giornaliero del PSV). Ore di picco: lunedì–venerdì, 8–20. Il 2026 si ferma all'ultimo mese pubblicato. Elaborazione di Manuel Sorrentino; metodo e codice nel <a href="./prezzi-luce-gas-gme.html">progetto completo</a> e su <a href="https://github.com/manuel-sorrentino/italian-power-gas-prices-sql-powerbi">GitHub</a>.</p>

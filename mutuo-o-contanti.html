@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mutuo o contanti per comprare casa? Il calcolatore | Manuel Sorrentino</title>
+  <meta name="description" content="Conviene comprare casa con il mutuo o pagare in contanti? Calcola rata, interessi e patrimonio finale nei due casi, con la detrazione degli interessi per la prima casa.">
+  <meta name="author" content="Manuel Sorrentino">
+  <link rel="canonical" href="https://manuelsorrentino.com/mutuo-o-contanti.html">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="stylesheet" href="./style.css">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:title" content="Mutuo o contanti per comprare casa?">
+  <meta property="og:description" content="Rata, interessi e patrimonio finale nei due casi: il calcolatore gratuito di Manuel Sorrentino.">
+  <meta property="og:url" content="https://manuelsorrentino.com/mutuo-o-contanti.html">
+  <meta property="og:image" content="https://manuelsorrentino.com/img/og-manuel-sorrentino.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Manuel Sorrentino">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Mutuo o contanti per comprare casa?", "url": "https://manuelsorrentino.com/mutuo-o-contanti.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "it", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "Manuel Sorrentino", "url": "https://manuelsorrentino.com/"}}</script>
+  <style>
+    .tool { display: grid; grid-template-columns: minmax(0,1fr); gap: 1rem; margin-top: 1.5rem; }
+    @media (min-width: 58rem) { .tool { grid-template-columns: minmax(0,1fr) minmax(0,1fr); } }
+    .panel { background: #fff; border: 1px solid #cfe0da; border-radius: .75rem; padding: 1.1rem 1.2rem; }
+    .panel h2 { margin-top: 0; font-size: 1.15rem; }
+    .f { margin-bottom: .75rem; }
+    .f label { display: block; font-weight: 600; font-size: .95rem; }
+    .f input, .f select { width: 100%; padding: .45rem .5rem; border: 1px solid #a9c5bd; border-radius: .35rem; font: inherit; background: #fafcfb; }
+    .hint { display: block; font-size: .82rem; color: #4a6461; }
+    .kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .75rem; margin-bottom: 1rem; }
+    .kpi div { background: #f3f8f6; border-radius: .5rem; padding: .6rem .75rem; }
+    .kpi b { display: block; font-size: 1.35rem; color: #145858; font-variant-numeric: tabular-nums; }
+    .kpi span { font-size: .85rem; color: #304b49; }
+    .verdict { font-size: 1.1rem; font-weight: 600; padding: .75rem 1rem; border-left: 4px solid #145858; background: #eaf4f0; border-radius: .35rem; }
+    table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+    th, td { text-align: left; padding: .4rem .5rem; border-bottom: 1px solid #cfe0da; }
+    td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+    .src { font-size: .9rem; color: #304b49; }
+    .warn { color: #8a3b12; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header><div class="bar"><a class="brand" href="./">Manuel Sorrentino</a><nav aria-label="Navigazione principale"><a href="./">Home</a><a href="./profilo.html">Profilo</a><a href="./articoli.html">Articoli e pubblicazioni</a><a href="./dashboard-prezzi-energia.html">Dashboard energia</a><a href="./calcolatore-affitti-roma.html">Calcolatore affitti</a><a href="./profile-en.html" lang="en">English</a></nav></div></header>
+  <main>
+    <h1>Mutuo o contanti per comprare casa?</h1>
+    <p class="lead">Se hai la liquidità per comprare, conviene pagare tutto subito o chiedere un mutuo e tenere investiti i risparmi? Dipende da un confronto semplice: quanto costa il mutuo e quanto rendono i tuoi soldi.</p>
+    <p>Di Manuel Sorrentino · dicembre 2026</p>
+    <div class="tool">
+      <form class="panel" id="f" oninput="calc()">
+        <h2>I tuoi dati</h2>
+        <div class="f"><label for="prezzo">Prezzo della casa (€)</label><input id="prezzo" type="number" value="300000" step="1000" min="0"></div>
+        <div class="f"><label for="ant">Anticipo con il mutuo (%)</label><input id="ant" type="number" value="20" step="1" min="0" max="100"><span class="hint">Le banche finanziano di solito fino all'80% del valore.</span></div>
+        <div class="f"><label for="tasso">Tasso del mutuo (TAN, %)</label><input id="tasso" type="number" value="3.2" step="0.05" min="0"></div>
+        <div class="f"><label for="anni">Durata del mutuo (anni)</label><input id="anni" type="number" value="25" step="1" min="1" max="40"></div>
+        <div class="f"><label for="rend">Rendimento atteso dei risparmi investiti (% annuo, lordo)</label><input id="rend" type="number" value="4" step="0.1"><span class="hint">Per confronto: un portafoglio prudente di titoli di Stato rende circa il 3%, uno azionario di più ma con più rischio.</span></div>
+        <div class="f"><label for="tax">Tassazione sui rendimenti (%)</label><select id="tax"><option value="12.5">12,5% (titoli di Stato)</option><option value="26" selected>26% (fondi, ETF, azioni)</option><option value="20">20% (misto)</option></select></div>
+        <div class="f"><label for="pc">Prima casa</label><select id="pc"><option value="1" selected>Sì: detrazione del 19% sugli interessi (fino a 4.000 € l'anno), imposta sostitutiva 0,25%</option><option value="0">No: nessuna detrazione, imposta sostitutiva 2%</option></select></div>
+        <div class="f"><label for="spese">Altre spese del mutuo (istruttoria, perizia, €)</label><input id="spese" type="number" value="1500" step="100" min="0"></div>
+        <div class="f"><label for="oriz">Orizzonte del confronto (anni)</label><input id="oriz" type="number" value="25" step="1" min="1" max="40"></div>
+      </form>
+      <section class="panel" aria-live="polite">
+        <h2>Risultato</h2>
+        <div class="kpi"><div><b id="k_rata">–</b><span>rata mensile</span></div><div><b id="k_int">–</b><span>interessi totali</span></div><div><b id="k_be">–</b><span>rendimento di pareggio</span></div></div>
+        <p class="verdict" id="verdict"></p>
+        <table><thead><tr><th>Patrimonio dopo <span id="t_or"></span> anni</th><th class="n">Contanti</th><th class="n">Mutuo</th></tr></thead><tbody id="tb"></tbody></table>
+        <p class="src" id="note"></p>
+      </section>
+    </div>
+    <h2>Come funziona il confronto</h2>
+    <p>Nei due scenari spendi gli stessi soldi ogni mese. <strong>Contanti</strong>: paghi la casa subito e ogni mese investi una somma pari alla rata che non devi pagare. <strong>Mutuo</strong>: versi l'anticipo e le spese, investi subito il resto della liquidità e paghi la rata. Alla fine dell'orizzonte confronto il patrimonio finanziario (investimenti meno debito residuo); la casa è la stessa in entrambi i casi e non cambia il risultato.</p>
+    <p>Il <strong>rendimento di pareggio</strong> è il rendimento lordo annuo dei tuoi investimenti che rende indifferenti le due scelte. Se pensi di ottenere di più, conviene il mutuo; se di meno, conviene pagare in contanti. Con la detrazione per la prima casa il costo effettivo del mutuo scende sotto il TAN.</p>
+    <p class="src">Ipotesi semplificate: tasso fisso, rendimento costante e tassato ogni anno, nessuna inflazione, detrazione del 19% sugli interessi fino a 4.000 € l'anno per l'abitazione principale, imposta sostitutiva sul mutuo dello 0,25% (prima casa) o del 2% (altri casi). Il calcolatore non tiene conto del rischio dell'investimento né del valore di avere liquidità disponibile per gli imprevisti, che spesso è l'argomento più forte per non svuotare il conto. Non è una consulenza finanziaria. Altri strumenti: <a href="./calcolatore-affitti-roma.html">affitto breve o lungo</a>, <a href="./cedolare-secca-affitti-brevi.html">cedolare secca o IRPEF</a>, <a href="./rendimenti-affitti-roma.html">mappa dei rendimenti a Roma</a>.</p>
+  </main>
+  <footer><div class="footer"><span>Manuel Sorrentino · Roma</span><a href="https://www.linkedin.com/in/manuelsorrentino/">LinkedIn</a> <a href="https://github.com/manuel-sorrentino">GitHub</a> <a href="https://orcid.org/0009-0000-1854-9913">ORCID</a> <a href="https://www.kaggle.com/manuelsorrentino">Kaggle</a> <a href="https://medium.com/@manuel.sorrentino84">Medium</a> <a href="https://www.researchgate.net/profile/Manuel-Sorrentino">ResearchGate</a></div></footer>
+<script>
+const $=id=>document.getElementById(id), num=id=>parseFloat($(id).value)||0;
+const eur=v=>(v<0?'−':'')+Math.round(Math.abs(v)).toLocaleString('it-IT',{useGrouping:'always'})+' €';
+const pct=v=>(v*100).toLocaleString('it-IT',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
+function sim(rendLordo){
+  const P=num('prezzo'), a=num('ant')/100, i=num('tasso')/100/12, n=Math.round(num('anni')*12), H=Math.round(num('oriz')*12), pc=$('pc').value==='1';
+  const L=P*(1-a), rata = i>0 ? L*i/(1-Math.pow(1+i,-n)) : L/n;
+  const costi=num('spese')+L*(pc?0.0025:0.02);
+  const rn=rendLordo*(1-num('tax')/100), m=Math.pow(1+rn,1/12)-1;
+  let invM=P-P*a-costi, invC=0, deb=L, intTot=0, intAnno=0, detr=0;
+  for(let k=1;k<=H;k++){
+    const interesse = k<=n ? deb*i : 0, quota = k<=n ? rata-interesse : 0;
+    if(k<=n){ deb-=quota; intTot+=interesse; intAnno+=interesse; }
+    invM=invM*(1+m); invC=invC*(1+m)+(k<=n?rata:0);
+    if(k%12===0){ if(pc){ const d=0.19*Math.min(intAnno,4000); invM+=d; detr+=d; } intAnno=0; }
+  }
+  return {rata, L, costi, invM, invC, deb:Math.max(deb,0), intTot, detr, nettoM:invM-Math.max(deb,0), nettoC:invC};
+}
+function calc(){
+  const r=num('rend')/100, s=sim(r);
+  $('k_rata').textContent=eur(s.rata); $('k_int').textContent=eur(s.intTot); $('t_or').textContent=num('oriz');
+  let lo=-0.05, hi=0.25; for(let t=0;t<80;t++){ const mid=(lo+hi)/2, x=sim(mid); if(x.nettoM-x.nettoC>0) hi=mid; else lo=mid; }
+  const be=(lo+hi)/2; $('k_be').textContent=pct(be);
+  const diff=s.nettoM-s.nettoC;
+  $('verdict').textContent = Math.abs(diff)<1000 ? 'Le due scelte si equivalgono con queste ipotesi.' : diff>0 ? `Con un rendimento del ${pct(r)} conviene il mutuo: ${eur(diff)} in più dopo ${num('oriz')} anni.` : `Con un rendimento del ${pct(r)} conviene pagare in contanti: ${eur(-diff)} in più dopo ${num('oriz')} anni.`;
+  $('tb').innerHTML=`<tr><td>Investimenti</td><td class="n">${eur(s.invC)}</td><td class="n">${eur(s.invM)}</td></tr><tr><td>Debito residuo</td><td class="n">0 €</td><td class="n">${eur(-s.deb)}</td></tr><tr><th>Patrimonio finanziario</th><th class="n">${eur(s.nettoC)}</th><th class="n">${eur(s.nettoM)}</th></tr>`;
+  $('note').textContent=`Mutuo di ${eur(s.L)}; spese iniziali stimate ${eur(s.costi)} (imposta sostitutiva inclusa)${$('pc').value==='1'?`; detrazioni sugli interessi ${eur(s.detr)}`:''}.`;
+}
+calc();
+</script>
+</body>
+</html>
