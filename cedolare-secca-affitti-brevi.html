@@ -53,7 +53,7 @@
       <form class="panel" id="f" oninput="calc()">
         <h2>I tuoi dati</h2>
         <div class="f"><label for="c1">Canoni lordi annui dell'immobile 1 (€)</label><input id="c1" type="number" value="24000" step="500" min="0"><span class="hint">Quanto pagano gli ospiti in un anno, al lordo delle commissioni delle piattaforme.</span></div>
-        <div class="f"><label for="c2">Canoni lordi annui dell'immobile 2 (€)</label><input id="c2" type="number" value="0" step="500" min="0"><span class="hint">Lascia 0 se affitti un solo appartamento.</span></div>
+        <div class="f" id="c2-row" hidden><label for="c2">Canoni lordi annui dell'immobile 2 (€)</label><input id="c2" type="number" value="0" step="500" min="0"><span class="hint">Lascia 0 se affitti un solo appartamento.</span></div>
         <div class="f"><label for="nimm">Quanti appartamenti affitti in locazione breve in totale?</label><select id="nimm"><option value="1">1</option><option value="2">2</option><option value="3">3 o più</option></select></div>
         <div class="f"><label for="altri">Altri redditi IRPEF annui (€)</label><input id="altri" type="number" value="30000" step="1000" min="0"><span class="hint">Lavoro dipendente, pensione, altri redditi: servono a capire su quale aliquota IRPEF finiscono i canoni.</span></div>
         <div class="f"><label for="add">Addizionali regionale e comunale (%)</label><input id="add" type="number" value="3.3" step="0.1" min="0"><span class="hint">Con la cedolare secca non si pagano. Per Roma la somma è intorno al 3%, a seconda del reddito.</span></div>
@@ -61,20 +61,20 @@
       <section class="panel" aria-live="polite">
         <h2>Risultato</h2>
         <p id="impresa" class="warn"></p>
-        <div class="kpi"><div><b id="k_ced">–</b><span>tasse con cedolare secca</span></div><div><b id="k_irpef">–</b><span>tasse con IRPEF ordinaria</span></div><div><b id="k_net">–</b><span>netto con la scelta migliore</span></div></div>
+        <div class="kpi"><div><b id="k_ced">–</b><span>tasse con cedolare secca</span></div><div><b id="k_irpef">–</b><span>tasse con IRPEF ordinaria</span></div><div><b id="k_net">–</b><span>canoni al netto dell’imposta stimata</span></div></div>
         <p class="verdict" id="verdict"></p>
-        <table><thead><tr><th></th><th class="n">Cedolare secca</th><th class="n">IRPEF</th></tr></thead><tbody id="tb"></tbody></table>
+        <table id="tax-breakdown"><thead><tr><th scope="col">Voce</th><th class="n" scope="col">Cedolare secca</th><th class="n">IRPEF</th></tr></thead><tbody id="tb"></tbody></table>
       </section>
     </div>
     <h2>Le regole del 2026 in breve</h2>
     <ul>
       <li><strong>Cedolare secca al 21%</strong> sui canoni di un solo immobile in affitto breve, scelto dal contribuente nella dichiarazione dei redditi.</li>
-      <li><strong>Cedolare secca al 26%</strong> sugli altri immobili in affitto breve.</li>
+      <li><strong>Cedolare secca al 26%</strong> sull’eventuale secondo immobile nel regime 2026.</li>
       <li><strong>Dal terzo immobile</strong> la locazione breve si presume svolta in forma d'impresa: servono la partita IVA e la contabilità, e la cedolare secca non si applica più.</li>
-      <li><strong>IRPEF ordinaria</strong>: i canoni (ridotti del 5% forfettario) si sommano agli altri redditi e sono tassati con gli scaglioni 2026 (23% fino a 28.000 €, 33% fino a 50.000 €, 43% oltre), più le addizionali.</li>
+      <li><strong>IRPEF ordinaria</strong>: il simulatore per proprietari assume come imponibile il 95% dei canoni e applica gli scaglioni 2026 (23% fino a 28.000 €, 33% fino a 50.000 €, 43% oltre), più le addizionali.</li>
     </ul>
-    <p>La cedolare secca conviene quasi sempre a chi ha già altri redditi, perché sostituisce l'aliquota marginale IRPEF (33% o 43%) e le addizionali con una tassa piatta. Può convenire l'IRPEF solo a chi ha pochi altri redditi e può usare detrazioni che con la cedolare andrebbero perse.</p>
-    <p class="src">Calcolo semplificato: non considera detrazioni, deduzioni, rendita catastale, IMU, la ritenuta del 21% applicata dalle piattaforme come acconto e il caso di immobili in comproprietà. Le regole fiscali cambiano spesso: verifica sempre con un commercialista. Non è una consulenza fiscale. Altri strumenti: <a href="./calcolatore-affitti-roma.html">affitto breve o lungo</a>, <a href="./mutuo-o-contanti.html">mutuo o contanti</a>, <a href="./rendimenti-affitti-roma.html">mappa dei rendimenti a Roma</a>.</p>
+    <p>Il confronto stima l’imposta aggiuntiva dovuta sui canoni nei due regimi. Detrazioni, deduzioni e altri elementi della dichiarazione possono cambiare il risultato personale.</p>
+    <p class="src">Fonti normative: <a href="https://infoprecompilata.agenziaentrate.gov.it/portale/w/faq-ho-piu-redditi-derivanti-da-locazione-breve-come-sono-trattati-nella-dichiarazione-precompilata-">Agenzia delle Entrate, aliquote per le locazioni brevi</a> e <a href="https://www.normattiva.it/atto/caricaDettaglioAtto?atto.codiceRedazionale=25G00212&amp;atto.dataPubblicazioneGazzetta=2025-12-30&amp;tipoDettaglio=originario">Legge di bilancio 2026</a>. Il confronto per proprietari esclude sublocazione, comodato, detrazioni, deduzioni, rendita catastale, IMU, la ritenuta del 21% applicata dalle piattaforme come acconto e il caso di immobili in comproprietà. Le regole fiscali cambiano spesso: verifica sempre con un commercialista. Non è una consulenza fiscale. Altri strumenti: <a href="./calcolatore-affitti-roma.html">affitto breve o lungo</a>, <a href="./mutuo-o-contanti.html">mutuo o contanti</a>, <a href="./rendimenti-affitti-roma.html">mappa dei rendimenti a Roma</a>.</p>
   </main>
   <footer><div class="footer"><span>Manuel Sorrentino · Roma</span><a href="https://www.linkedin.com/in/manuelsorrentino/">LinkedIn</a> <a href="https://github.com/manuel-sorrentino">GitHub</a> <a href="https://orcid.org/0009-0000-1854-9913">ORCID</a> <a href="https://www.kaggle.com/manuelsorrentino">Kaggle</a> <a href="https://medium.com/@manuel.sorrentino84">Medium</a> <a href="https://www.researchgate.net/profile/Manuel-Sorrentino">ResearchGate</a></div></footer>
 <script>
@@ -82,8 +82,23 @@ const $=id=>document.getElementById(id), num=id=>parseFloat($(id).value)||0;
 const eur=v=>Math.round(v).toLocaleString('it-IT',{useGrouping:'always'})+' €';
 function irpef(x){ x=Math.max(x,0); return 0.23*Math.min(x,28000)+0.33*Math.max(Math.min(x,50000)-28000,0)+0.43*Math.max(x-50000,0); }
 function calc(){
-  const c1=num('c1'), c2=num('c2'), n=$('nimm').value, altri=num('altri'), add=num('add')/100;
-  $('impresa').textContent = n==='3' ? 'Attenzione: con tre o più appartamenti in affitto breve la legge presume un\'attività d\'impresa. Serve la partita IVA e la cedolare secca non è applicabile: i valori qui sotto sono solo indicativi.' : '';
+  const n = $('nimm').value;
+  const outsideRegime = n === '3';
+  $('c2-row').hidden = n !== '2';
+  $('tax-breakdown').hidden = outsideRegime;
+  $('impresa').textContent = outsideRegime
+    ? 'Con tre o più appartamenti in affitto breve si presume l’attività d’impresa. Il confronto per le locazioni brevi private non si applica.'
+    : '';
+  if (outsideRegime) {
+    for (const id of ['k_ced', 'k_irpef', 'k_net']) $(id).textContent = '–';
+    $('verdict').textContent = '';
+    $('tb').replaceChildren();
+    return;
+  }
+  const c1 = Math.max(0, num('c1'));
+  const c2 = n === '2' ? Math.max(0, num('c2')) : 0;
+  const altri = Math.max(0, num('altri'));
+  const add = Math.max(0, num('add')) / 100;
   const big=Math.max(c1,c2), small=Math.min(c1,c2);
   const ced = 0.21*big + 0.26*small;
   const imp=0.95*(c1+c2);
@@ -91,9 +106,8 @@ function calc(){
   const lordo=c1+c2, best=Math.min(ced,irp);
   $('k_ced').textContent=eur(ced); $('k_irpef').textContent=eur(irp); $('k_net').textContent=eur(lordo-best);
   const d=Math.abs(irp-ced);
-  $('verdict').textContent = lordo===0 ? 'Inserisci i canoni.' : ced<irp ? `Conviene la cedolare secca: risparmi ${eur(d)} l'anno.` : ced>irp ? `Conviene l'IRPEF ordinaria: risparmi ${eur(d)} l'anno.` : 'Le due opzioni si equivalgono.';
+  $('verdict').textContent = lordo===0 ? 'Inserisci i canoni.' : ced<irp ? `Nella simulazione la cedolare comporta ${eur(d)} in meno di imposta annua.` : ced>irp ? `Nella simulazione l’IRPEF comporta ${eur(d)} in meno di imposta annua.` : 'Le due opzioni si equivalgono.';
   $('tb').innerHTML=`<tr><td>Canoni lordi</td><td class="n">${eur(lordo)}</td><td class="n">${eur(lordo)}</td></tr><tr><td>Base imponibile</td><td class="n">${eur(lordo)}</td><td class="n">${eur(imp)}</td></tr><tr><td>Aliquota media sui canoni</td><td class="n">${lordo?(ced/lordo*100).toFixed(1).replace('.',','):'0'}%</td><td class="n">${lordo?(irp/lordo*100).toFixed(1).replace('.',','):'0'}%</td></tr><tr><th>Netto dopo le tasse</th><th class="n">${eur(lordo-ced)}</th><th class="n">${eur(lordo-irp)}</th></tr>`;
-  if(c2>0 && n==='1') $('nimm').value='2';
 }
 calc();
 </script>
