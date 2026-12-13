@@ -73,31 +73,32 @@
       <summary>Altre ipotesi (costi, crescita, uscita)</summary>
       <form class="calc" oninput="calc()">
         <fieldset><legend>Costi</legend>
-          <label for="acq">Costi di acquisto (% del prezzo)</label><input id="acq" type="number" value="8" step="0.5">
-          <label for="arb">Arredo e lavori, affitto breve (€)</label><input id="arb" type="number" value="15000" step="500">
-          <label for="arl">Arredo, affitto lungo (€)</label><input id="arl" type="number" value="6000" step="500">
-          <label for="fix">Condominio + IMU + assicurazione (€/anno)</label><input id="fix" type="number" value="2700" step="100">
+          <label for="acq">Costi di acquisto (% del prezzo)</label><input id="acq" type="number" value="8" step="0.5" min="0">
+          <label for="arb">Arredo e lavori, affitto breve (€)</label><input id="arb" type="number" value="15000" step="500" min="0">
+          <label for="arl">Arredo, affitto lungo (€)</label><input id="arl" type="number" value="6000" step="500" min="0">
+          <label for="fix">Condominio + IMU + assicurazione (€/anno)</label><input id="fix" type="number" value="2700" step="100" min="0">
         </fieldset>
         <fieldset><legend>Affitto breve</legend>
-          <label for="plat">Commissione piattaforma (%)</label><input id="plat" type="number" value="15" step="1">
-          <label for="stay">Soggiorno medio (notti)</label><input id="stay" type="number" value="3.5" step="0.5">
-          <label for="clean">Pulizia e biancheria per soggiorno (€)</label><input id="clean" type="number" value="55" step="5">
-          <label for="cons">Consumabili per notte (€)</label><input id="cons" type="number" value="5" step="1">
-          <label for="util">Utenze e abbonamenti (€/anno)</label><input id="util" type="number" value="2400" step="100">
-          <label for="mant">Manutenzione (% ricavi)</label><input id="mant" type="number" value="3" step="1">
+          <label for="plat">Commissione piattaforma (%)</label><input id="plat" type="number" value="15" step="1" min="0" max="100">
+          <label for="stay">Soggiorno medio (notti)</label><input id="stay" type="number" value="3.5" step="0.5" min="0.5">
+          <label for="clean">Pulizia e biancheria per soggiorno (€)</label><input id="clean" type="number" value="55" step="5" min="0">
+          <label for="cons">Consumabili per notte (€)</label><input id="cons" type="number" value="5" step="1" min="0">
+          <label for="util">Utenze e abbonamenti (€/anno)</label><input id="util" type="number" value="2400" step="100" min="0">
+          <label for="mant">Manutenzione (% ricavi)</label><input id="mant" type="number" value="3" step="1" min="0" max="100">
         </fieldset>
         <fieldset><legend>Affitto lungo e futuro</legend>
-          <label for="vac">Sfitto e morosità (% canone)</label><input id="vac" type="number" value="4" step="1">
-          <label for="mstr">Manutenzione straordinaria (% canone)</label><input id="mstr" type="number" value="5" step="1">
-          <label for="g">Crescita annua di tariffe, canoni e costi (%)</label><input id="g" type="number" value="2" step="0.5">
+          <label for="vac">Sfitto e morosità (% canone)</label><input id="vac" type="number" value="4" step="1" min="0" max="100">
+          <label for="mstr">Manutenzione straordinaria (% canone)</label><input id="mstr" type="number" value="5" step="1" min="0" max="100">
+          <label for="g">Crescita annua di tariffe, canoni e costi (%)</label><input id="g" type="number" value="2" step="0.5" min="-99.5">
           <label for="gv">Crescita annua del valore dell'immobile (%)</label><input id="gv" type="number" value="2" step="0.5">
-          <label for="sell">Costi di vendita dopo 10 anni (%)</label><input id="sell" type="number" value="3" step="0.5">
+          <label for="sell">Costi di vendita dopo 10 anni (%)</label><input id="sell" type="number" value="3" step="0.5" min="0" max="100">
         </fieldset>
       </form>
     </details>
 
     <h2>Risultati</h2>
     <p class="verdict" id="verdict" aria-live="polite"></p>
+        <p class="src">La soglia di prezzo mantiene fissi i costi d’acquisto iniziali e il valore di rivendita ipotizzato.</p>
     <table>
       <thead><tr><th scope="col">Primo anno</th><th scope="col">Affitto breve</th><th scope="col">Affitto lungo</th></tr></thead>
       <tbody id="res"></tbody>
@@ -121,6 +122,18 @@ function irr(cf) {
   return (lo + hi) / 2;
 }
 function calc() {
+  const inputs = [...document.querySelectorAll('form.calc input[type="number"]')];
+  const invalid = inputs.some(input => {
+    const value = input.valueAsNumber;
+    return !Number.isFinite(value)
+      || (input.min !== '' && value < Number(input.min))
+      || (input.max !== '' && value > Number(input.max));
+  });
+  if (invalid || v('sup') <= 0 || v('pmq') <= 0 || v('stay') <= 0) {
+    document.getElementById('res').replaceChildren();
+    document.getElementById('verdict').textContent = "Controlla i dati inseriti. Superficie, prezzo e durata media devono essere positivi. Verifica anche i limiti delle percentuali.";
+    return;
+  }
   const sup = v('sup'), p = sup * v('pmq'), r = v('req') / 100, g = v('g') / 100, gv = v('gv') / 100;
   const invB = p * (1 + v('acq') / 100) + v('arb'), invL = p * (1 + v('acq') / 100) + v('arl');
   const exit = p * Math.pow(1 + gv, 10) * (1 - v('sell') / 100);
@@ -147,7 +160,7 @@ function calc() {
     ['Rendimento lordo (ricavi / prezzo)', pct(B[0].rev / p), pct(L[0].rev / p)],
     ['Rendimento netto (flusso / investimento)', pct(B[0].cf / invB), pct(L[0].cf / invL)],
     ['TIR a 10 anni, con vendita finale', pct(irrB), pct(irrL)],
-    ['Prezzo massimo da pagare oggi', eur(maxB), eur(maxL)]
+    ['Soglia di prezzo indicativa', eur(maxB), eur(maxL)]
   ];
   document.getElementById('res').innerHTML = rows.map(rw => `<tr><td>${rw[0]}</td><td>${rw[1]}</td><td>${rw[2]}</td></tr>`).join('');
   const best = B[0].cf / invB >= L[0].cf / invL ? 'affitto breve' : 'affitto lungo';

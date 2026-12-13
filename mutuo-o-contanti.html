@@ -56,7 +56,7 @@
         <div class="f"><label for="ant">Anticipo con il mutuo (%)</label><input id="ant" type="number" value="20" step="1" min="0" max="100"><span class="hint">Le banche finanziano di solito fino all'80% del valore.</span></div>
         <div class="f"><label for="tasso">Tasso del mutuo (TAN, %)</label><input id="tasso" type="number" value="3.2" step="0.05" min="0"></div>
         <div class="f"><label for="anni">Durata del mutuo (anni)</label><input id="anni" type="number" value="25" step="1" min="1" max="40"></div>
-        <div class="f"><label for="rend">Rendimento atteso dei risparmi investiti (% annuo, lordo)</label><input id="rend" type="number" value="4" step="0.1"><span class="hint">Per confronto: un portafoglio prudente di titoli di Stato rende circa il 3%, uno azionario di più ma con più rischio.</span></div>
+        <div class="f"><label for="rend">Rendimento atteso dei risparmi investiti (% annuo, lordo)</label><input id="rend" type="number" value="4" step="0.1" min="-100"><span class="hint">Per confronto: un portafoglio prudente di titoli di Stato rende circa il 3%, uno azionario di più ma con più rischio.</span></div>
         <div class="f"><label for="tax">Tassazione sui rendimenti (%)</label><select id="tax"><option value="12.5">12,5% (titoli di Stato)</option><option value="26" selected>26% (fondi, ETF, azioni)</option><option value="20">20% (misto)</option></select></div>
         <div class="f"><label for="pc">Prima casa</label><select id="pc"><option value="1" selected>Sì: detrazione del 19% sugli interessi (fino a 4.000 € l'anno), imposta sostitutiva 0,25%</option><option value="0">No: nessuna detrazione, imposta sostitutiva 2%</option></select></div>
         <div class="f"><label for="spese">Altre spese del mutuo (istruttoria, perizia, €)</label><input id="spese" type="number" value="1500" step="100" min="0"></div>
@@ -83,7 +83,7 @@ const pct=v=>(v*100).toLocaleString('it-IT',{minimumFractionDigits:1,maximumFrac
 function sim(rendLordo){
   const P=num('prezzo'), a=num('ant')/100, i=num('tasso')/100/12, n=Math.round(num('anni')*12), H=Math.round(num('oriz')*12), pc=$('pc').value==='1';
   const L=P*(1-a), rata = i>0 ? L*i/(1-Math.pow(1+i,-n)) : L/n;
-  const costi=num('spese')+L*(pc?0.0025:0.02);
+  const costi=L>0 ? num('spese')+L*(pc?0.0025:0.02) : 0;
   const rn=rendLordo*(1-num('tax')/100), m=Math.pow(1+rn,1/12)-1;
   let invM=P-P*a-costi, invC=0, deb=L, intTot=0, intAnno=0, detr=0;
   for(let k=1;k<=H;k++){
@@ -94,15 +94,49 @@ function sim(rendLordo){
   }
   return {rata, L, costi, invM, invC, deb:Math.max(deb,0), intTot, detr, nettoM:invM-Math.max(deb,0), nettoC:invC};
 }
+function breakEvenYield() {
+  let lo=-0.05, hi=0.25;
+  const difference = rate => {
+    const result = sim(rate);
+    return result.nettoM - result.nettoC;
+  };
+  const lower = difference(lo), upper = difference(hi);
+  if (!Number.isFinite(lower) || !Number.isFinite(upper)) return null;
+  if (Math.abs(lower) < 0.01) return lo;
+  if (Math.abs(upper) < 0.01) return hi;
+  if (Math.sign(lower) === Math.sign(upper)) return null;
+  for (let t=0; t<60; t++) {
+    const mid=(lo+hi)/2;
+    if (Math.sign(difference(mid)) === Math.sign(lower)) lo=mid;
+    else hi=mid;
+  }
+  return (lo+hi)/2;
+}
 function calc(){
+  const inputs = [...document.querySelectorAll('#f input[type="number"]')];
+  const invalid = inputs.some(input => {
+    const value = input.valueAsNumber;
+    return !Number.isFinite(value)
+      || (input.min !== '' && value < Number(input.min))
+      || (input.max !== '' && value > Number(input.max));
+  });
+  if (invalid || num('prezzo') <= 0) {
+    for (const id of ['k_rata', 'k_int', 'k_be']) $(id).textContent='–';
+    $('t_or').textContent='–';
+    $('tb').replaceChildren();
+    $('note').textContent='';
+    $('verdict').textContent='Completa i valori richiesti e verifica i limiti dei campi.';
+    return;
+  }
   const r=num('rend')/100, s=sim(r);
   $('k_rata').textContent=eur(s.rata); $('k_int').textContent=eur(s.intTot); $('t_or').textContent=num('oriz');
-  let lo=-0.05, hi=0.25; for(let t=0;t<80;t++){ const mid=(lo+hi)/2, x=sim(mid); if(x.nettoM-x.nettoC>0) hi=mid; else lo=mid; }
-  const be=(lo+hi)/2; $('k_be').textContent=pct(be);
+  const be=s.L>0 ? breakEvenYield() : null;
+  $('k_be').textContent=be===null ? '–' : pct(be);
   const diff=s.nettoM-s.nettoC;
   $('verdict').textContent = Math.abs(diff)<1000 ? 'Le due scelte si equivalgono con queste ipotesi.' : diff>0 ? `Con un rendimento del ${pct(r)} conviene il mutuo: ${eur(diff)} in più dopo ${num('oriz')} anni.` : `Con un rendimento del ${pct(r)} conviene pagare in contanti: ${eur(-diff)} in più dopo ${num('oriz')} anni.`;
   $('tb').innerHTML=`<tr><td>Investimenti</td><td class="n">${eur(s.invC)}</td><td class="n">${eur(s.invM)}</td></tr><tr><td>Debito residuo</td><td class="n">0 €</td><td class="n">${eur(-s.deb)}</td></tr><tr><th>Patrimonio finanziario</th><th class="n">${eur(s.nettoC)}</th><th class="n">${eur(s.nettoM)}</th></tr>`;
-  $('note').textContent=`Mutuo di ${eur(s.L)}; spese iniziali stimate ${eur(s.costi)} (imposta sostitutiva inclusa)${$('pc').value==='1'?`; detrazioni sugli interessi ${eur(s.detr)}`:''}.`;
+  const thresholdNote = s.L<=0 ? ' Il confronto coincide con l’acquisto in contanti perché il mutuo è zero.' : be===null ? ' Nessun pareggio rilevato nell’intervallo di rendimenti lordi dal −5% al 25%.' : '';
+  $('note').textContent=`Mutuo di ${eur(s.L)}; spese iniziali stimate ${eur(s.costi)} (imposta sostitutiva inclusa)${$('pc').value==='1'&&s.L>0?` · detrazioni stimate sugli interessi ${eur(s.detr)}`:''}.${thresholdNote}`;
 }
 calc();
 </script>
