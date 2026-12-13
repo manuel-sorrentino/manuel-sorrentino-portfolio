@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calcolatore affitto breve o affitto lungo a Roma | Manuel Sorrentino</title>
+  <meta name="description" content="Calcolatore gratuito di Manuel Sorrentino: conviene l'affitto breve o l'affitto lungo per un appartamento a Roma? Inserisci prezzo, tariffa, occupazione e canone e ottieni rendimento netto, TIR a 10 anni e prezzo massimo da pagare.">
+  <link rel="canonical" href="https://manuel-sorrentino.github.io/manuel-sorrentino-portfolio/calcolatore-affitti-roma.html">
+  <link rel="stylesheet" href="./style.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Affitto breve o affitto lungo a Roma? Il calcolatore">
+  <meta property="og:description" content="Rendimento netto, TIR a 10 anni e prezzo massimo da pagare per un appartamento a Roma, in affitto breve e in affitto lungo.">
+  <meta property="og:url" content="https://manuel-sorrentino.github.io/manuel-sorrentino-portfolio/calcolatore-affitti-roma.html">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Calcolatore affitto breve o affitto lungo a Roma","applicationCategory":"FinanceApplication","operatingSystem":"Web","isAccessibleForFree":true,"inLanguage":"it","url":"https://manuel-sorrentino.github.io/manuel-sorrentino-portfolio/calcolatore-affitti-roma.html","author":{"@type":"Person","name":"Manuel Sorrentino","url":"https://manuel-sorrentino.github.io/manuel-sorrentino-portfolio/profilo.html","sameAs":["https://www.linkedin.com/in/manuelsorrentino/","https://orcid.org/0009-0000-1854-9913"]}}</script>
+  <style>
+    .calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem 1.5rem;max-width:52rem;margin:1rem 0}
+    fieldset{border:1px solid #a9c5bd;border-radius:.5rem;padding:.6rem .9rem 1rem}
+    legend{font-weight:600;padding:0 .3rem}
+    label{display:block;font-size:.92rem;margin:.55rem 0 .2rem}
+    input{width:100%;box-sizing:border-box;padding:.45rem .5rem;border:1px solid #a9c5bd;border-radius:.35rem;font:inherit}
+    .hint{font-size:.8rem;color:#4c6563}
+    table{border-collapse:collapse;width:100%;max-width:52rem;margin:.6rem 0 1rem}
+    th,td{padding:.45rem .6rem;border-bottom:1px solid #a9c5bd;text-align:start}
+    thead th:not(:first-child),td{text-align:end}
+    td:first-child{text-align:start}
+    .verdict{max-width:52rem;padding:.8rem 1rem;border-left:4px solid #145858;background:#e8f0ee;border-radius:.3rem}
+    details{max-width:52rem;margin:1rem 0}
+    .src{font-size:.9rem;color:#4c6563}
+  </style>
+</head>
+<body>
+  <header><div class="bar"><a class="brand" href="./">Manuel Sorrentino</a><nav aria-label="Navigazione principale"><a href="./">Home</a><a href="./profilo.html">Profilo</a><a href="./value-at-risk.html">Tesi</a><a href="./macroedge-ai.html">Progetti</a><a href="./articoli.html">Pubblicazioni</a><a href="./profile-en.html" lang="en">English</a></nav></div></header>
+  <main>
+    <h1>Affitto breve o affitto lungo a Roma? Il calcolatore</h1>
+    <p>Di <a href="./profilo.html" rel="author">Manuel Sorrentino</a> · dicembre 2026</p>
+    <p class="lead">Inserisci i dati del tuo appartamento e confronta le due strategie: rendimento del primo anno, TIR a 10 anni e prezzo massimo che ha senso pagare per ottenere il rendimento che desideri. I valori di partenza sono quelli del <a href="./valutazione-immobile-roma.html">caso di studio del bilocale a San Giovanni</a>.</p>
+
+    <form class="calc" id="f" oninput="calc()">
+      <fieldset><legend>Immobile</legend>
+        <label for="sup">Superficie (m²)</label><input id="sup" type="number" value="60" min="10" step="1">
+        <label for="pmq">Prezzo di acquisto (€/m²)</label><input id="pmq" type="number" value="3900" min="0" step="50">
+        <span class="hint">Riferimento: quotazioni OMI della tua zona (Agenzia delle Entrate).</span>
+        <label for="req">Rendimento che desideri (% annuo)</label><input id="req" type="number" value="7" min="0" step="0.5">
+      </fieldset>
+      <fieldset><legend>Affitto breve</legend>
+        <label for="adr">Tariffa media per notte (€)</label><input id="adr" type="number" value="135" min="0" step="5">
+        <label for="occ">Occupazione (%)</label><input id="occ" type="number" value="70" min="0" max="100" step="1">
+        <label for="mgmt">Gestore esterno (% dei ricavi)</label><input id="mgmt" type="number" value="0" min="0" max="50" step="1">
+        <span class="hint">0 se lo gestisci tu; di solito 18–25% con un gestore.</span>
+        <label for="cedb">Cedolare secca (%)</label><input id="cedb" type="number" value="21" min="0" max="50" step="1">
+        <span class="hint">21% sul primo immobile, 26% dal secondo (Legge di Bilancio 2026).</span>
+      </fieldset>
+      <fieldset><legend>Affitto lungo</legend>
+        <label for="can">Canone (€/m² al mese)</label><input id="can" type="number" value="12.5" min="0" step="0.5">
+        <label for="cedl">Cedolare secca (%)</label><input id="cedl" type="number" value="21" min="0" max="50" step="1">
+        <span class="hint">21% a canone libero, 10% a canone concordato.</span>
+      </fieldset>
+    </form>
+
+    <details>
+      <summary>Altre ipotesi (costi, crescita, uscita)</summary>
+      <form class="calc" oninput="calc()">
+        <fieldset><legend>Costi</legend>
+          <label for="acq">Costi di acquisto (% del prezzo)</label><input id="acq" type="number" value="8" step="0.5">
+          <label for="arb">Arredo e lavori, affitto breve (€)</label><input id="arb" type="number" value="15000" step="500">
+          <label for="arl">Arredo, affitto lungo (€)</label><input id="arl" type="number" value="6000" step="500">
+          <label for="fix">Condominio + IMU + assicurazione (€/anno)</label><input id="fix" type="number" value="2700" step="100">
+        </fieldset>
+        <fieldset><legend>Affitto breve</legend>
+          <label for="plat">Commissione piattaforma (%)</label><input id="plat" type="number" value="15" step="1">
+          <label for="stay">Soggiorno medio (notti)</label><input id="stay" type="number" value="3.5" step="0.5">
+          <label for="clean">Pulizia e biancheria per soggiorno (€)</label><input id="clean" type="number" value="55" step="5">
+          <label for="cons">Consumabili per notte (€)</label><input id="cons" type="number" value="5" step="1">
+          <label for="util">Utenze e abbonamenti (€/anno)</label><input id="util" type="number" value="2400" step="100">
+          <label for="mant">Manutenzione (% ricavi)</label><input id="mant" type="number" value="3" step="1">
+        </fieldset>
+        <fieldset><legend>Affitto lungo e futuro</legend>
+          <label for="vac">Sfitto e morosità (% canone)</label><input id="vac" type="number" value="4" step="1">
+          <label for="mstr">Manutenzione straordinaria (% canone)</label><input id="mstr" type="number" value="5" step="1">
+          <label for="g">Crescita annua di tariffe, canoni e costi (%)</label><input id="g" type="number" value="2" step="0.5">
+          <label for="gv">Crescita annua del valore dell'immobile (%)</label><input id="gv" type="number" value="2" step="0.5">
+          <label for="sell">Costi di vendita dopo 10 anni (%)</label><input id="sell" type="number" value="3" step="0.5">
+        </fieldset>
+      </form>
+    </details>
+
+    <h2>Risultati</h2>
+    <p class="verdict" id="verdict" aria-live="polite"></p>
+    <table>
+      <thead><tr><th scope="col">Primo anno</th><th scope="col">Affitto breve</th><th scope="col">Affitto lungo</th></tr></thead>
+      <tbody id="res"></tbody>
+    </table>
+
+    <h2>Come funziona</h2>
+    <p>Il calcolo è lo stesso del <a href="./files/Valutazione_bilocale_Roma_affitto_breve_vs_lungo.xlsx">modello Excel</a>: flussi di cassa per dieci anni senza mutuo, con tariffe, canoni e costi che crescono ogni anno, e la vendita dell'immobile alla fine del decimo anno. Il rendimento netto è il flusso di cassa dopo le imposte diviso per l'investimento totale (prezzo, costi di acquisto e arredo). Il prezzo massimo è quello che, al rendimento che desideri, rende nullo il valore attuale netto.</p>
+    <p>Nell'affitto breve la cedolare secca si paga sui ricavi lordi, non sul reddito: per questo pesa più delle commissioni della piattaforma. Se lo gestisci tu, una parte del rendimento è il compenso del tuo lavoro: prova a mettere il 20% di gestore esterno per vedere il confronto alla pari.</p>
+    <p class="src">È uno strumento di calcolo, non una consulenza: le ipotesi di partenza vengono da fonti pubbliche (OMI, AIGAB, Airbtics, Legge di Bilancio 2026) e vanno adattate al tuo immobile. Fonti e dettagli nel <a href="./valutazione-immobile-roma.html">caso di studio</a>.</p>
+  </main>
+  <footer><div class="footer"><span>Manuel Sorrentino · Roma</span><a href="https://it.linkedin.com/in/manuelsorrentino/it">LinkedIn</a> <a href="https://orcid.org/0009-0000-1854-9913">ORCID</a></div></footer>
+<script>
+const v = id => parseFloat(document.getElementById(id).value) || 0;
+const eur = x => (x < 0 ? '−' : '') + '€ ' + Math.round(Math.abs(x)).toLocaleString('it-IT');
+const pct = x => isFinite(x) ? (x * 100).toLocaleString('it-IT', {minimumFractionDigits: 1, maximumFractionDigits: 1}) + '%' : '—';
+function npv(r, flows) { return flows.reduce((s, f, i) => s + f / Math.pow(1 + r, i + 1), 0); }
+function irr(cf) {
+  let lo = -0.99, hi = 1, f = r => cf.reduce((s, c, i) => s + c / Math.pow(1 + r, i), 0);
+  if (f(lo) * f(hi) > 0) return NaN;
+  for (let k = 0; k < 200; k++) { const m = (lo + hi) / 2; (f(lo) * f(m) <= 0) ? hi = m : lo = m; }
+  return (lo + hi) / 2;
+}
+function calc() {
+  const sup = v('sup'), p = sup * v('pmq'), r = v('req') / 100, g = v('g') / 100, gv = v('gv') / 100;
+  const invB = p * (1 + v('acq') / 100) + v('arb'), invL = p * (1 + v('acq') / 100) + v('arl');
+  const exit = p * Math.pow(1 + gv, 10) * (1 - v('sell') / 100);
+  const nights = 365 * v('occ') / 100;
+  const B = [], L = [];
+  for (let t = 1; t <= 10; t++) {
+    const k = Math.pow(1 + g, t - 1);
+    const rev = nights * v('adr') * k;
+    const noiB = rev * (1 - v('plat') / 100 - v('mgmt') / 100 - v('mant') / 100)
+      - nights / v('stay') * v('clean') * k - nights * v('cons') * k - v('util') * k - v('fix') * k;
+    const cfB = noiB - rev * v('cedb') / 100;
+    const canone = v('can') * sup * 12 * k;
+    const noiL = canone * (1 - v('vac') / 100 - v('mstr') / 100) - v('fix') * k;
+    const cfL = noiL - canone * (1 - v('vac') / 100) * v('cedl') / 100;
+    B.push({rev, noi: noiB, cf: cfB}); L.push({rev: canone, noi: noiL, cf: cfL});
+  }
+  const flowsB = B.map((y, i) => y.cf + (i === 9 ? exit : 0)), flowsL = L.map((y, i) => y.cf + (i === 9 ? exit : 0));
+  const irrB = irr([-invB, ...flowsB]), irrL = irr([-invL, ...flowsL]);
+  const maxB = npv(r, flowsB) - (invB - p), maxL = npv(r, flowsL) - (invL - p);
+  const rows = [
+    ['Ricavi lordi', eur(B[0].rev), eur(L[0].rev)],
+    ['Reddito operativo netto', eur(B[0].noi), eur(L[0].noi)],
+    ['Flusso di cassa dopo le imposte', eur(B[0].cf), eur(L[0].cf)],
+    ['Rendimento lordo (ricavi / prezzo)', pct(B[0].rev / p), pct(L[0].rev / p)],
+    ['Rendimento netto (flusso / investimento)', pct(B[0].cf / invB), pct(L[0].cf / invL)],
+    ['TIR a 10 anni, con vendita finale', pct(irrB), pct(irrL)],
+    ['Prezzo massimo da pagare oggi', eur(maxB), eur(maxL)]
+  ];
+  document.getElementById('res').innerHTML = rows.map(rw => `<tr><td>${rw[0]}</td><td>${rw[1]}</td><td>${rw[2]}</td></tr>`).join('');
+  const best = B[0].cf / invB >= L[0].cf / invL ? 'affitto breve' : 'affitto lungo';
+  const bestMax = Math.max(maxB, maxL);
+  const gap = (bestMax - p) / p;
+  document.getElementById('verdict').textContent =
+    `Con queste ipotesi rende di più l'${best}. Prezzo di acquisto ${eur(p)}: ` +
+    (gap >= 0 ? `al ${pct(r)} che desideri potresti pagare fino a ${eur(bestMax)}, quindi il prezzo è sostenibile.`
+              : `per ottenere il ${pct(r)} che desideri non dovresti pagare più di ${eur(bestMax)}, il ${pct(-gap)} in meno.`);
+}
+calc();
+</script>
+</body>
+</html>
