@@ -1,11 +1,14 @@
 # Manuel Sorrentino | Portfolio professionale
 
-Portfolio di Manuel Sorrentino, laureato in Economia e Gestione delle Imprese a Roma, con lavori su Value at Risk, mercati energetici e analisi dei dati.
+Portfolio di Manuel Sorrentino, laureato in Economia e Gestione delle Imprese a Roma: gestione e analisi immobiliare, con strumenti gratuiti e dati aperti sul mercato romano (rendimenti per zona OMI, affitti brevi e lunghi, valutazioni con DCF). Obiettivo: property, operations e asset management.
 
 - [Profilo e progetti](https://manuelsorrentino.com/)
-- [Tesi sul rischio nei mercati italiani del gas e dell’elettricità](https://manuelsorrentino.com/value-at-risk.html)
-- [Laboratorio interattivo sul VaR storico](https://manuelsorrentino.com/laboratorio-var.html)
+- [Mappa dei rendimenti degli affitti a Roma](https://manuelsorrentino.com/rendimenti-affitti-roma.html)
+- [Calcolatore affitti Roma: breve o lungo?](https://manuelsorrentino.com/calcolatore-affitti-roma.html)
+- [Valutazione di un bilocale a Roma con DCF](https://manuelsorrentino.com/valutazione-immobile-roma.html)
 - [Professional profile in English](https://manuelsorrentino.com/profile-en.html)
+
+Lavori precedenti sui mercati energetici: [tesi sul Value at Risk nel gas e nell’elettricità](https://manuelsorrentino.com/value-at-risk.html) e [laboratorio interattivo sul VaR storico](https://manuelsorrentino.com/laboratorio-var.html).
 
 ## Analisi delle locazioni residenziali
 
