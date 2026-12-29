@@ -8,6 +8,8 @@ Portfolio di Manuel Sorrentino, laureato in Economia e Gestione delle Imprese a 
 - [Valutazione di un bilocale a Roma con DCF](https://manuelsorrentino.com/valutazione-immobile-roma.html)
 - [Professional profile in English](https://manuelsorrentino.com/profile-en.html)
 
+Progetto in corso: [Costalva](https://costalva.com), un agente AI che spiega bollette, contratti e polizze in parole semplici ([scheda](https://manuelsorrentino.com/costalva.html)).
+
 Lavori precedenti sui mercati energetici: [tesi sul Value at Risk nel gas e nell’elettricità](https://manuelsorrentino.com/value-at-risk.html) e [laboratorio interattivo sul VaR storico](https://manuelsorrentino.com/laboratorio-var.html).
 
 ## Analisi delle locazioni residenziali
